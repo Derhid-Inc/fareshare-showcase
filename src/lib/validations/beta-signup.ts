@@ -2,6 +2,8 @@ import { z } from "zod";
 
 const MIN_FORM_DELAY_MS = 3_000;
 const MAX_FORM_AGE_MS = 60 * 60 * 1000;
+/** Allow device clocks that are slightly ahead of the server. */
+const CLOCK_SKEW_MS = 2 * 60 * 1000;
 
 export const betaSignupSchema = z.object({
   email: z
@@ -23,7 +25,13 @@ export type BetaSignupInput = z.infer<typeof betaSignupSchema>;
 export function validateFormTiming(formStartedAt: number): string | null {
   const elapsed = Date.now() - formStartedAt;
 
-  if (elapsed < MIN_FORM_DELAY_MS) {
+  // Client clock ahead of server → elapsed is negative. Skip the min-delay
+  // check within skew (Turnstile still blocks bots); reject extreme skew.
+  if (elapsed < -CLOCK_SKEW_MS) {
+    return "Invalid form timing. Check your device clock and try again.";
+  }
+
+  if (elapsed >= 0 && elapsed < MIN_FORM_DELAY_MS) {
     return "Please wait a moment before submitting.";
   }
 

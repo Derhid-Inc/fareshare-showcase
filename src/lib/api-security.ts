@@ -103,6 +103,8 @@ export async function enforceSecureRoute<T>(
     const message =
       parsed.error.issues[0]?.message ?? "Invalid request payload.";
 
+    console.warn("[waitlist] signup rejected (schema):", message);
+
     return {
       ok: false,
       response: NextResponse.json({ error: message }, { status: 400 }),

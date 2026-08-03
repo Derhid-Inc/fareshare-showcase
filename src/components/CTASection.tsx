@@ -34,6 +34,14 @@ export function CTASection() {
     formStartedAtRef.current = Date.now();
   }, []);
 
+  // If the page sat open too long, refresh timing when the user engages.
+  function markFormActive() {
+    const age = Date.now() - formStartedAtRef.current;
+    if (age > 10 * 60 * 1000) {
+      formStartedAtRef.current = Date.now();
+    }
+  }
+
   function clearTurnstile() {
     setTurnstileToken("");
     turnstileRef.current?.reset();
@@ -50,6 +58,7 @@ export function CTASection() {
     setError("");
     setSuccess("");
     setDevConfirmUrl("");
+    markFormActive();
 
     if (honeypot.trim()) {
       return;
@@ -183,6 +192,7 @@ export function CTASection() {
                 maxInputLength={254}
                 value={email}
                 onValueChange={setEmail}
+                onFocus={markFormActive}
                 placeholder="you@example.com"
                 disabled={submitting || csrfLoading}
                 aria-invalid={error ? true : undefined}

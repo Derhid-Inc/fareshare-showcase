@@ -57,10 +57,15 @@ export async function POST(request: Request) {
 
   const timingError = validateFormTiming(formStartedAt);
   if (timingError) {
+    console.warn("[waitlist] signup rejected (timing):", timingError, {
+      formStartedAt,
+      serverNow: Date.now(),
+    });
     return jsonError(timingError, 400);
   }
 
   if (isDisposableEmail(email)) {
+    console.warn("[waitlist] signup rejected (disposable email domain)");
     return jsonError("Please use a personal or work email address.", 400);
   }
 
