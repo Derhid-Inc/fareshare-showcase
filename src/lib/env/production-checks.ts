@@ -1,6 +1,7 @@
 import "server-only";
 
 import { isTurnstileConfigured } from "@/lib/feature-flags.server";
+import { getSiteUrl } from "@/lib/seo/site";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getShowcaseSiteUrl, isWaitlistEmailConfigured } from "@/lib/waitlist/config";
 
@@ -36,8 +37,8 @@ export function getWaitlistProductionCheck(): ProductionCheck {
     missing.push("RATE_LIMIT_SALT");
   }
 
-  // Prefer explicit site URL; fall back to getShowcaseSiteUrl (production default).
-  const siteUrl = getShowcaseSiteUrl();
+  // Canonical production site URL (not localhost).
+  const siteUrl = getSiteUrl();
   if (!siteUrl || /localhost|127\.0\.0\.1/i.test(siteUrl)) {
     missing.push("SHOWCASE_SITE_URL or NEXT_PUBLIC_SITE_URL");
   }

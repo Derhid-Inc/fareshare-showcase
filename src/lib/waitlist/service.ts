@@ -98,12 +98,8 @@ export async function sendWaitlistWelcomeEmail(
   unsubscribeToken: string,
 ): Promise<void> {
   if (!isWaitlistEmailConfigured()) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("[waitlist] email not configured — welcome email skipped.");
-      return;
-    }
-
-    throw new Error("Waitlist email is not configured.");
+    console.warn("[waitlist] email not configured — welcome email skipped.");
+    return;
   }
 
   const content = buildWaitlistWelcomeEmail({
@@ -119,12 +115,8 @@ export async function sendWaitlistWelcomeEmail(
       listUnsubscribeUrl: content.listUnsubscribeUrl,
     });
   } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("[waitlist] email send failed — welcome email skipped:", error);
-      return;
-    }
-
-    throw error;
+    // User is already confirmed in the database — never turn that into a 503.
+    console.error("[waitlist] welcome email failed:", error);
   }
 }
 
