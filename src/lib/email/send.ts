@@ -7,6 +7,7 @@ import {
   getWaitlistFromEmail,
   isWaitlistSmtpConfigured,
 } from "@/lib/waitlist/config";
+import { SUPPORT_EMAIL } from "@/lib/account/constants";
 
 type SendEmailInput = {
   to: string;
@@ -73,6 +74,7 @@ async function sendViaResend(input: SendEmailInput, from: string): Promise<void>
   const payload: Record<string, unknown> = {
     from: `FareShare <${from}>`,
     to: [input.to],
+    reply_to: SUPPORT_EMAIL,
     subject: input.subject,
     text: input.text,
     html: input.html,
@@ -114,6 +116,7 @@ async function sendViaSmtp(input: SendEmailInput, from: string): Promise<void> {
 
   await transport.sendMail({
     from: `FareShare <${from}>`,
+    replyTo: SUPPORT_EMAIL,
     to: input.to,
     subject: input.subject,
     text: input.text,
