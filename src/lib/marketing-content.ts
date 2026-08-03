@@ -11,6 +11,10 @@ import {
 } from "lucide-react";
 
 import type { ShowcaseScanResult } from "@/lib/showcase-scan/public-types";
+import {
+  CANADA_GLOBAL_SIGNALS,
+  CANADA_IDENTITY_SIGNALS,
+} from "@/lib/seo/canada-content";
 
 export const SCAN_PIPELINE_STEPS = [
   {
@@ -31,11 +35,11 @@ export const SCAN_PIPELINE_STEPS = [
   },
 ] as const;
 
-/** Static sample used in the scan section preview (no live upload). */
+/** Static fictional sample for the scan section preview (no real brands). */
 export const DEMO_SCAN_PREVIEW: ShowcaseScanResult = {
-  merchant: "Trader Joe's",
+  merchant: "Northside Grocers",
   date: "June 12, 2026",
-  total: 15.47,
+  total: 17.48,
   summary: {
     item_count: 3,
     items_to_review: 1,
@@ -47,7 +51,7 @@ export const DEMO_SCAN_PREVIEW: ShowcaseScanResult = {
       id: "demo-pasta",
       name: "Organic Pasta",
       category: "Groceries",
-      price_after_tax: 2.99,
+      price_after_tax: 3.38,
       review_status: "ready",
       confidence_label: "High",
     },
@@ -55,20 +59,20 @@ export const DEMO_SCAN_PREVIEW: ShowcaseScanResult = {
       id: "demo-sauce",
       name: "Marinara Sauce",
       category: "Groceries",
-      price_after_tax: 3.49,
+      price_after_tax: 3.94,
       review_status: "ready",
       confidence_label: "High",
     },
     {
-      id: "demo-wine",
-      name: "Red Wine",
+      id: "demo-sparkling",
+      name: "Sparkling Water",
       category: "Beverages",
-      price_after_tax: 8.99,
+      price_after_tax: 10.16,
       review_status: "review",
       confidence_label: "Medium",
     },
   ],
-  notices: ["1 item needs a quick review before saving."],
+  notices: ["1 item needs a quick review before saving. HST included in CAD totals."],
 };
 
 export const LAUNCH_PILLARS = [
@@ -77,7 +81,7 @@ export const LAUNCH_PILLARS = [
     name: "Built for households",
     tagline: "Roommates, couples & families",
     description:
-      "Keep shared groceries, household runs, and recurring expenses organized — everyone sees the same receipt.",
+      "Keep shared groceries, household runs, and recurring expenses organized — everyone sees the same receipt, with Canadian tax lines treated clearly.",
     featured: true,
     badge: "Shared living",
     features: [
@@ -92,7 +96,7 @@ export const LAUNCH_PILLARS = [
     name: "Split anywhere",
     tagline: "Friends, trips & one-off dinners",
     description:
-      "Use FareShare when you're out with people outside your household — no awkward math at the table.",
+      "Use FareShare when you're out with people outside your household — any currency, any everyday receipt format, no awkward math at the table.",
     featured: false,
     features: [
       "Invite anyone to a bill",
@@ -121,18 +125,23 @@ export const LAUNCH_FOOTNOTE =
   "Subscription details are not public yet. Join the waitlist to get launch updates and early access news — no purchase required today.";
 
 export const COMING_SOON_COPY = {
-  badge: "Coming soon",
+  badge: "Coming soon · Made in Canada",
   bannerLead: "FareShare is almost here.",
   bannerOffer:
     "Join the waitlist now — early signups get an exclusive launch perk when we go live.",
   bannerCta: "Claim your spot",
-  heroLine: "The smarter way to split bills is on the way.",
+  heroLine:
+    "Canadian-first for households that need clarity — works worldwide with every currency.",
   ctaSubtitle:
     "Be first in line when FareShare launches. Waitlist members receive something special at release — we'll share the details closer to launch day.",
   launchIntro:
-    "FareShare is built around fair, per-item splits — whether you live together or only share the occasional bill. Plan details will be shared closer to launch.",
+    "FareShare is built in Ontario around fair, per-item splits — whether you live together in Canada or only share the occasional bill abroad. Plan details will be shared closer to launch.",
   waitlistButton: "Join the waitlist",
 } as const;
+
+/** Homepage trust signals — Canadian identity + global reach (original copy). */
+export const HOMEPAGE_CANADA_SIGNALS = CANADA_IDENTITY_SIGNALS;
+export const HOMEPAGE_GLOBAL_SIGNALS = CANADA_GLOBAL_SIGNALS;
 
 export const FEATURE_HIGHLIGHTS: Array<{
   icon: LucideIcon;
@@ -143,7 +152,7 @@ export const FEATURE_HIGHLIGHTS: Array<{
     icon: Camera,
     title: "Scan or enter manually",
     description:
-      "Capture receipts with your camera or add items by hand when you are splitting without a paper trail.",
+      "Capture receipts with your camera or add items by hand when you are splitting without a paper trail — including Canadian tax lines and everyday formats worldwide.",
   },
   {
     icon: ReceiptText,

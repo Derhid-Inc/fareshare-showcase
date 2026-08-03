@@ -2,7 +2,11 @@ import "server-only";
 
 import nodemailer from "nodemailer";
 
-import { getWaitlistFromEmail, isWaitlistEmailConfigured } from "@/lib/waitlist/config";
+import {
+  getResendApiKey,
+  getWaitlistFromEmail,
+  isWaitlistSmtpConfigured,
+} from "@/lib/waitlist/config";
 
 type SendEmailInput = {
   to: string;
@@ -31,7 +35,7 @@ function getSmtpPassword(): string | null {
 }
 
 function getTransporter(): nodemailer.Transporter | null {
-  if (!isWaitlistEmailConfigured()) {
+  if (!isWaitlistSmtpConfigured()) {
     return null;
   }
 
@@ -55,14 +59,50 @@ function getTransporter(): nodemailer.Transporter | null {
   return transporter;
 }
 
-export async function sendTransactionalEmail(
-  input: SendEmailInput,
-): Promise<void> {
-  const transport = getTransporter();
-  const from = getWaitlistFromEmail();
+async function sendViaResend(input: SendEmailInput, from: string): Promise<void> {
+  const apiKey = getResendApiKey();
+  if (!apiKey) {
+    throw new Error("Resend API key is not configured.");
+  }
 
-  if (!transport || !from) {
-    throw new Error("Waitlist email is not configured.");
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  };
+
+  const payload: Record<string, unknown> = {
+    from: `FareShare <${from}>`,
+    to: [input.to],
+    subject: input.subject,
+    text: input.text,
+    html: input.html,
+  };
+
+  if (input.listUnsubscribeUrl) {
+    payload.headers = {
+      "List-Unsubscribe": `<${input.listUnsubscribeUrl}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    };
+  }
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(
+      `Resend send failed (${response.status}): ${detail || response.statusText}`,
+    );
+  }
+}
+
+async function sendViaSmtp(input: SendEmailInput, from: string): Promise<void> {
+  const transport = getTransporter();
+  if (!transport) {
+    throw new Error("Waitlist SMTP is not configured.");
   }
 
   const headers: Record<string, string> = {};
@@ -80,4 +120,24 @@ export async function sendTransactionalEmail(
     html: input.html,
     headers,
   });
+}
+
+/**
+ * Prefer Resend when configured (Outlook basic SMTP AUTH is often disabled).
+ * Falls back to SMTP credentials when Resend is not set.
+ */
+export async function sendTransactionalEmail(
+  input: SendEmailInput,
+): Promise<void> {
+  const from = getWaitlistFromEmail();
+  if (!from) {
+    throw new Error("Waitlist from-address is not configured (WAITLIST_FROM_EMAIL).");
+  }
+
+  if (getResendApiKey()) {
+    await sendViaResend(input, from);
+    return;
+  }
+
+  await sendViaSmtp(input, from);
 }

@@ -17,14 +17,15 @@ export type PublicRoute = {
 };
 
 const CORE_ROUTES: readonly PublicRoute[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1, updatedAt: "2026-07-19" },
+  { path: "/", changeFrequency: "weekly", priority: 1, updatedAt: "2026-08-03" },
   {
     path: "/how-it-works",
     changeFrequency: "monthly",
     priority: 0.9,
     updatedAt: "2026-07-19",
   },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-07-19" },
+  { path: "/canada", changeFrequency: "monthly", priority: 0.9, updatedAt: "2026-08-03" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-08-03" },
   { path: "/faq", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-07-19" },
   {
     path: "/security-privacy",

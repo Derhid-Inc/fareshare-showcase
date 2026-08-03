@@ -40,6 +40,7 @@ export async function POST(request: Request) {
     schema: confirmTokenSchema,
     requireCsrf: false,
     rateLimit: {
+      key: "waitlist-confirm",
       limit: 10,
       windowMs: 60 * 60 * 1000,
     },

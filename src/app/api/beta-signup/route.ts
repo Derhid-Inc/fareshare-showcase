@@ -38,7 +38,9 @@ export async function POST(request: Request) {
     request,
     schema: betaSignupSchema,
     rateLimit: {
-      limit: 3,
+      key: "beta-signup",
+      // Allow a few retries (e.g. CSRF refresh) without locking out for an hour.
+      limit: 8,
       windowMs: 60 * 60 * 1000,
     },
   });
@@ -105,6 +107,11 @@ export async function POST(request: Request) {
     return jsonSuccess({
       ok: true,
       message: waitlistSignupMessage(result),
+      ...(process.env.NODE_ENV !== "production" &&
+      (result.kind === "created" || result.kind === "resent") &&
+      result.devConfirmUrl
+        ? { devConfirmUrl: result.devConfirmUrl }
+        : {}),
     });
   } catch (error) {
     console.error("[waitlist] signup failed:", error);

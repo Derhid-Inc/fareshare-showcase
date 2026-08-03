@@ -76,8 +76,8 @@ export function ItemsScreen() {
         <div className="flex-1 rounded-md bg-zinc-800 py-1 text-center text-[7px] text-zinc-500">I Need to Pay</div>
       </div>
       {[
-        { name: "Trader Joe's", meta: "3 items · Jun 18", amount: "$15.47" },
-        { name: "Whole Foods", meta: "6 items · Jun 15", amount: "$29.24" },
+        { name: "Northside Grocers", meta: "3 items · Jun 18", amount: "$17.48" },
+        { name: "Cedar Table Kitchen", meta: "4 items · Jun 15", amount: "$56.50" },
       ].map((receipt) => (
         <div key={receipt.name} className="mb-1.5 rounded-lg bg-zinc-800/80 p-2">
           <div className="flex justify-between">

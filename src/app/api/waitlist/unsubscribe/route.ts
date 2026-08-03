@@ -43,6 +43,7 @@ export async function POST(request: Request) {
     schema: unsubscribeTokenSchema,
     requireCsrf: false,
     rateLimit: {
+      key: "waitlist-unsubscribe",
       limit: 10,
       windowMs: 60 * 60 * 1000,
     },

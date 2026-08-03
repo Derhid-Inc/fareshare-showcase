@@ -18,7 +18,7 @@ const itemCards = [
   { name: "Avocados (3)", price: "$3.99", angle: 20, dist: 190 },
   { name: "Coffee Beans", price: "$12.99", angle: 55, dist: 170 },
   { name: "Greek Yogurt", price: "$6.29", angle: 85, dist: 185 },
-  { name: "Bananas", price: "$2.49", angle: 120, dist: 195 },
+  { name: "HST (13%)", price: "$3.57", angle: 120, dist: 195 },
 ];
 
 export function HeroSection() {
@@ -107,20 +107,27 @@ export function HeroSection() {
               className="relative mx-auto w-48 md:w-56"
             >
               <div className="float rounded-lg border border-white/10 bg-gradient-to-b from-zinc-800 to-zinc-900 p-4 shadow-2xl shadow-black/50">
-                <div className="mb-3 text-center text-[10px] font-mono text-zinc-500">
-                  WHOLE FOODS MARKET
+                <div className="mb-1 text-center text-[10px] font-mono text-zinc-500">
+                  NORTHSIDE GROCERS
+                </div>
+                <div className="mb-3 text-center text-[8px] font-mono text-zinc-600">
+                  Fictional example · Toronto, ON
                 </div>
                 <div className="space-y-1.5 border-t border-dashed border-zinc-600 pt-3">
-                  {["Milk .............. 4.99", "Bread ............. 5.49", "Avocados .......... 3.99", "Coffee ............ 12.99"].map(
-                    (line) => (
-                      <div key={line} className="font-mono text-[9px] text-zinc-400">
-                        {line}
-                      </div>
-                    )
-                  )}
+                  {[
+                    "Milk .............. 4.99",
+                    "Bread ............. 5.49",
+                    "Avocados .......... 3.99",
+                    "Coffee ............ 12.99",
+                    "HST (13%) ......... 3.57",
+                  ].map((line) => (
+                    <div key={line} className="font-mono text-[9px] text-zinc-400">
+                      {line}
+                    </div>
+                  ))}
                 </div>
                 <div className="mt-3 border-t border-zinc-600 pt-2 text-right font-mono text-[10px] text-emerald-400">
-                  TOTAL: $27.46
+                  TOTAL: $31.03 CAD
                 </div>
               </div>
               {/* 3D depth shadow */}

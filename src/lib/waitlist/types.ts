@@ -23,7 +23,7 @@ export type WaitlistSignupWithTokens = {
 };
 
 export type WaitlistSignupResult =
-  | { kind: "created" }
-  | { kind: "resent" }
+  | { kind: "created"; emailed: boolean; devConfirmUrl?: string }
+  | { kind: "resent"; emailed: boolean; devConfirmUrl?: string }
   | { kind: "already_confirmed" }
   | { kind: "rate_limited" };

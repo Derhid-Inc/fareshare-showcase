@@ -24,6 +24,11 @@ export function buildOrganizationJsonLd(): JsonLd {
     description: BRAND_DEFINITION,
     email: SUPPORT_EMAIL,
     slogan: BRAND_TAGLINE,
+    areaServed: [
+      { "@type": "Country", name: "Canada" },
+      { "@type": "AdministrativeArea", name: "Ontario" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
   };
 }
 
@@ -39,7 +44,7 @@ export function buildWebSiteJsonLd(): JsonLd {
       name: SITE_NAME,
       url: getSiteUrl(),
     },
-    inLanguage: "en",
+    inLanguage: "en-CA",
   };
 }
 
@@ -55,9 +60,11 @@ export function buildSoftwareApplicationJsonLd(): JsonLd {
     featureList: [
       "Receipt scanning",
       "Line-item extraction",
+      "Canadian tax format support (HST, GST, PST)",
       "Per-item share assignment",
       "Household expense sharing",
       "Settlement tracking",
+      "Multi-currency support",
     ],
   };
 }
@@ -153,5 +160,33 @@ export function buildBreadcrumbJsonLd(
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function buildWebPageJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url: absoluteUrl(path),
+    inLanguage: "en-CA",
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: getSiteUrl(),
+    },
+    about: {
+      "@type": "Thing",
+      name: "Canadian bill splitting and household expense sharing",
+    },
   };
 }

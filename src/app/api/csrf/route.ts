@@ -8,6 +8,7 @@ export async function GET(request: Request) {
     request,
     requireCsrf: false,
     rateLimit: {
+      key: "csrf",
       limit: 60,
       windowMs: 15 * 60 * 1000,
     },

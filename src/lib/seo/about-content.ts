@@ -12,10 +12,18 @@ export const ABOUT_SECTIONS = [
     ],
   },
   {
+    id: "canada",
+    title: "Canadian-first, worldwide ready",
+    paragraphs: [
+      "FareShare is made in Canada and built in Ontario. We design for Canadian households first: HST, GST, and PST lines that belong on the receipt, CAD totals that read clearly, and privacy expectations aligned with PIPEDA principles.",
+      "At the same time, FareShare works worldwide — all currencies, everyday receipt formats, and the same scan → review → assign → settle flow whether you are splitting groceries at home or a dinner abroad.",
+    ],
+  },
+  {
     id: "who",
     title: "Who it is for",
     paragraphs: [
-      "Roommates splitting groceries. Couples sharing household runs. Friends dividing a dinner. Travel groups catching up after a trip. If you share costs with people you trust, FareShare is built for that everyday friction.",
+      "Roommates splitting groceries. Couples sharing household runs. Friends dividing a dinner. Travel groups catching up after a trip. If you share costs with people you trust, FareShare is built for that everyday friction — in Canada and beyond.",
     ],
   },
   {
@@ -24,6 +32,7 @@ export const ABOUT_SECTIONS = [
     paragraphs: [
       "Clarity over cleverness: every line should be reviewable before it is shared.",
       "Households first: people who live together need ongoing shared context, not one-off IOUs alone.",
+      "Canadian tax awareness without locking out global use: recognize familiar Canadian tax formats while supporting universal receipts.",
       "Honest marketing: this website explains the product and collects a waitlist — the live mobile app will be the authoritative experience at launch.",
     ],
   },
@@ -36,4 +45,4 @@ export const ABOUT_SECTIONS = [
   },
 ] as const;
 
-export const ABOUT_PRESS_BOILERPLATE = `${BRAND_DEFINITION} FareShare is currently in pre-launch; learn more at https://fareshare.app.`;
+export const ABOUT_PRESS_BOILERPLATE = `${BRAND_DEFINITION} FareShare is currently in pre-launch; learn more at https://fareshare.app/canada.`;

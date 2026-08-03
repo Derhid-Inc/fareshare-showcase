@@ -28,24 +28,37 @@ import type {
   WaitlistSignupTokens,
 } from "@/lib/waitlist/types";
 
-function logDevConfirmationLink(confirmationToken: string, reason: string): void {
+export type ConfirmationDelivery = {
+  emailed: boolean;
+  /** Non-production only: confirm URL when email could not be delivered. */
+  devConfirmUrl?: string;
+};
+
+function buildDevConfirmUrl(confirmationToken: string): string {
   const siteUrl = getShowcaseSiteUrl();
+  return `${siteUrl}/waitlist/confirm?token=${encodeURIComponent(confirmationToken)}`;
+}
+
+function logDevConfirmationLink(confirmationToken: string, reason: string): void {
   console.warn(
     `[waitlist] ${reason} — confirmation link:`,
-    `${siteUrl}/waitlist/confirm?token=${encodeURIComponent(confirmationToken)}`,
+    buildDevConfirmUrl(confirmationToken),
   );
 }
 
 export async function sendWaitlistConfirmationEmail(
   signup: WaitlistSignupRow,
   tokens: WaitlistSignupTokens,
-): Promise<void> {
+): Promise<ConfirmationDelivery> {
   const { confirmationToken, unsubscribeToken } = tokens;
 
   if (!isWaitlistEmailConfigured()) {
     if (process.env.NODE_ENV !== "production") {
-      logDevConfirmationLink(confirmationToken, "SMTP not configured");
-      return;
+      logDevConfirmationLink(confirmationToken, "SMTP/Resend not configured");
+      return {
+        emailed: false,
+        devConfirmUrl: buildDevConfirmUrl(confirmationToken),
+      };
     }
 
     throw new Error("Waitlist email is not configured.");
@@ -64,12 +77,16 @@ export async function sendWaitlistConfirmationEmail(
       html: content.html,
       listUnsubscribeUrl: content.listUnsubscribeUrl,
     });
+    return { emailed: true };
   } catch (error) {
     // Outlook/Microsoft often disables basic SMTP auth; don't block local testing.
     if (process.env.NODE_ENV !== "production") {
-      console.warn("[waitlist] SMTP send failed:", error);
-      logDevConfirmationLink(confirmationToken, "SMTP send failed");
-      return;
+      console.warn("[waitlist] email send failed:", error);
+      logDevConfirmationLink(confirmationToken, "email send failed");
+      return {
+        emailed: false,
+        devConfirmUrl: buildDevConfirmUrl(confirmationToken),
+      };
     }
 
     throw error;
@@ -82,7 +99,7 @@ export async function sendWaitlistWelcomeEmail(
 ): Promise<void> {
   if (!isWaitlistEmailConfigured()) {
     if (process.env.NODE_ENV !== "production") {
-      console.warn("[waitlist] SMTP not configured — welcome email skipped.");
+      console.warn("[waitlist] email not configured — welcome email skipped.");
       return;
     }
 
@@ -103,7 +120,7 @@ export async function sendWaitlistWelcomeEmail(
     });
   } catch (error) {
     if (process.env.NODE_ENV !== "production") {
-      console.warn("[waitlist] SMTP send failed — welcome email skipped:", error);
+      console.warn("[waitlist] email send failed — welcome email skipped:", error);
       return;
     }
 
@@ -118,6 +135,18 @@ function canResendConfirmation(signup: WaitlistSignupRow): boolean {
 
   const sentAt = new Date(signup.confirmation_sent_at).getTime();
   return Date.now() - sentAt >= CONFIRMATION_RESEND_MIN_MS;
+}
+
+async function deliverConfirmation(
+  supabase: SupabaseClient,
+  signup: WaitlistSignupRow,
+  tokens: WaitlistSignupTokens,
+): Promise<ConfirmationDelivery> {
+  const delivery = await sendWaitlistConfirmationEmail(signup, tokens);
+  if (delivery.emailed) {
+    await markConfirmationEmailSent(supabase, signup.id);
+  }
+  return delivery;
 }
 
 export async function registerWaitlistSignup(
@@ -140,22 +169,27 @@ export async function registerWaitlistSignup(
     }
 
     const rotated = await resetWaitlistSignupToPending(supabase, existing.id);
-    await sendWaitlistConfirmationEmail(rotated.signup, rotated.tokens);
-    await markConfirmationEmailSent(supabase, rotated.signup.id);
-    return { kind: "resent" };
+    const delivery = await deliverConfirmation(
+      supabase,
+      rotated.signup,
+      rotated.tokens,
+    );
+    return { kind: "resent", ...delivery };
   }
 
   if (existing?.status === "unsubscribed") {
     const reset = await resetWaitlistSignupToPending(supabase, existing.id);
-    await sendWaitlistConfirmationEmail(reset.signup, reset.tokens);
-    await markConfirmationEmailSent(supabase, reset.signup.id);
-    return { kind: "created" };
+    const delivery = await deliverConfirmation(supabase, reset.signup, reset.tokens);
+    return { kind: "created", ...delivery };
   }
 
   const inserted = await insertPendingWaitlistSignup(supabase, input);
-  await sendWaitlistConfirmationEmail(inserted.signup, inserted.tokens);
-  await markConfirmationEmailSent(supabase, inserted.signup.id);
-  return { kind: "created" };
+  const delivery = await deliverConfirmation(
+    supabase,
+    inserted.signup,
+    inserted.tokens,
+  );
+  return { kind: "created", ...delivery };
 }
 
 export async function confirmWaitlistByToken(
@@ -203,6 +237,12 @@ export function waitlistSignupMessage(result: WaitlistSignupResult): string {
   switch (result.kind) {
     case "rate_limited":
       return "We recently sent a confirmation email. Check your inbox or try again in a few minutes.";
+    case "created":
+    case "resent":
+      if (result.emailed === false) {
+        return "Signup saved, but confirmation email could not be sent. Use the confirmation link shown below (dev), or configure Resend/SMTP.";
+      }
+      return "Check your email to confirm your spot on the waitlist.";
     default:
       // Keep the response uniform to reduce email enumeration.
       return "Check your email to confirm your spot on the waitlist.";

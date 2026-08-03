@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { label: "How It Works", href: "/how-it-works" },
+  { label: "Canada", href: "/canada" },
   { label: "For Roommates", href: "/for/roommates" },
   { label: "FAQ", href: "/faq" },
   { label: "Launch", href: "/#launch" },

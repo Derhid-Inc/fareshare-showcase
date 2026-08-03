@@ -2,14 +2,15 @@
 
 export const SITE_NAME = "FareShare";
 
-export const DEFAULT_TITLE = "FareShare — Split Life's Costs. Effortlessly.";
+export const DEFAULT_TITLE =
+  "FareShare — Split Life's Costs. Effortlessly. | Made in Canada";
 
 export const DEFAULT_DESCRIPTION =
-  "Scan receipts. Extract items. Assign shares. Settle instantly. FareShare makes splitting bills feel like clarity, not math.";
+  "Canadian-first bill splitting: scan receipts, extract items, assign shares, and settle up. Built in Ontario for households that need HST/GST/PST clarity — works worldwide with every currency.";
 
 /** Short, citation-ready definition for GEO and structured data. */
 export const BRAND_DEFINITION =
-  "FareShare is a bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — built for households, roommates, couples, and shared expenses.";
+  "FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — designed for Canadian households and shared expenses worldwide.";
 
 export const BRAND_TAGLINE = "Split life's costs. Effortlessly.";
 
@@ -20,7 +21,17 @@ export const DEFAULT_KEYWORDS = [
   "roommate expenses",
   "itemized bill split",
   "FareShare",
+  "Canadian bill splitting",
+  "HST receipt split",
+  "PIPEDA privacy",
+  "Ontario expense app",
+  "split grocery receipt Canada",
 ] as const;
+
+/** Geo metadata for Canadian audience intent (original; not copied from other sites). */
+export const GEO_REGION = "CA-ON";
+export const GEO_COUNTRY = "CA";
+export const OG_LOCALE = "en_CA";
 
 export function getSiteUrl(): string {
   const configured =

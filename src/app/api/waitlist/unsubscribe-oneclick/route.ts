@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
   const identifier = getClientIdentifier(request);
   const rateLimit = await checkRateLimit({
-    identifier,
+    identifier: `waitlist-unsubscribe-oneclick:${identifier}`,
     limit: 5,
     windowMs: 60 * 60 * 1000,
   });

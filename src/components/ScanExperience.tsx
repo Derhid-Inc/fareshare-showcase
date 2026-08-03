@@ -72,9 +72,10 @@ export function ScanExperience() {
                     className="absolute inset-x-4 top-16"
                   >
                     <div className="rounded-lg bg-zinc-100 p-3 shadow-lg" style={{ transform: "rotate(-3deg)" }}>
-                      <div className="text-[8px] font-bold text-zinc-800 text-center">TRADER JOE&apos;S</div>
+                      <div className="text-[8px] font-bold text-zinc-800 text-center">NORTHSIDE GROCERS</div>
+                      <div className="text-[6px] text-zinc-500 text-center">Fictional · CAD + HST</div>
                       <div className="mt-2 space-y-0.5">
-                        {["Pasta .... 2.99", "Sauce ... 3.49", "Wine .... 8.99"].map((l) => (
+                        {["Pasta .... 2.99", "Sauce ... 3.49", "Water ... 8.99", "HST ..... 1.99"].map((l) => (
                           <div key={l} className="font-mono text-[7px] text-zinc-600">{l}</div>
                         ))}
                       </div>
@@ -91,9 +92,9 @@ export function ScanExperience() {
                     className="absolute inset-x-3 top-16 space-y-2"
                   >
                     {[
-                      { name: "Organic Pasta", price: "$2.99", cat: "Groceries" },
-                      { name: "Marinara Sauce", price: "$3.49", cat: "Groceries" },
-                      { name: "Red Wine", price: "$8.99", cat: "Beverages" },
+                      { name: "Organic Pasta", price: "$3.38", cat: "Groceries" },
+                      { name: "Marinara Sauce", price: "$3.94", cat: "Groceries" },
+                      { name: "Sparkling Water", price: "$10.16", cat: "Beverages" },
                     ].map((item, i) => (
                       <motion.div
                         key={item.name}

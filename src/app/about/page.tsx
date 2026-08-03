@@ -14,14 +14,15 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "About",
   description:
-    "FareShare is a bill-splitting app for scanning receipts, assigning shares, and settling household expenses. Learn who it’s for and our launch status.",
+    "FareShare is a Canadian-built bill-splitting app from Ontario — scan receipts, assign shares, settle household expenses. PIPEDA-minded privacy; works worldwide.",
   path: "/about",
   keywords: [
     "FareShare",
     "about FareShare",
-    "bill splitting app",
+    "Canadian bill splitting app",
     "receipt scanner app",
     "household expense sharing",
+    "Made in Canada",
   ],
 });
 
@@ -39,9 +40,10 @@ export default function AboutPage() {
       />
       <MarketingContentPage
         eyebrow="About"
-        title="Built for shared costs that deserve clarity"
+        title="Built in Canada for shared costs that deserve clarity"
         description={ABOUT_BOILERPLATE}
         relatedLinks={[
+          { href: "/canada", label: "FareShare for Canada" },
           { href: "/how-it-works", label: "How it works" },
           { href: "/for/roommates", label: "For roommates" },
           { href: "/vs/splitwise", label: "vs Splitwise" },

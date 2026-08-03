@@ -11,9 +11,10 @@ type SecureRouteOptions<T> = {
   request: Request;
   schema?: ZodType<T>;
   rateLimit?: {
+    /** Endpoint bucket name — combined with client identity so routes do not share quotas. */
+    key: string;
     limit: number;
     windowMs: number;
-    key?: string;
   };
   requireCsrf?: boolean;
 };
@@ -35,8 +36,12 @@ export async function enforceSecureRoute<T>(
   const identifier = getClientIdentifier(options.request);
 
   if (options.rateLimit) {
+    // Namespace by endpoint bucket so CSRF fetches cannot exhaust signup limits
+    // (and vice versa). Client identity is always appended to the bucket key.
+    const rateLimitIdentifier = `${options.rateLimit.key}:${identifier}`;
+
     const rateLimitResult = await checkRateLimit({
-      identifier: options.rateLimit.key ?? identifier,
+      identifier: rateLimitIdentifier,
       limit: options.rateLimit.limit,
       windowMs: options.rateLimit.windowMs,
     });

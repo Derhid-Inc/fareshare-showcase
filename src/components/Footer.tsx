@@ -6,6 +6,7 @@ import { DISCLAIMERS_LAST_UPDATED, FOOTER_DISCLAIMER_BLOCKS } from "@/lib/discla
 const PRODUCT_LINKS = [
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About" },
+  { href: "/canada", label: "Canada" },
   { href: "/faq", label: "FAQ" },
   { href: "/security-privacy", label: "Security & Privacy" },
   { href: "/press", label: "Press Kit" },
@@ -67,10 +68,20 @@ export function Footer() {
     <footer className="border-t border-white/5 bg-[#080809] px-6 py-12 md:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-          <SafeLink href="/" className="flex items-center gap-2.5">
-            <FareShareLogo size={32} />
-            <FareShareWordmark className="text-lg" />
-          </SafeLink>
+          <div className="max-w-sm">
+            <SafeLink href="/" className="flex items-center gap-2.5">
+              <FareShareLogo size={32} />
+              <FareShareWordmark className="text-lg" />
+            </SafeLink>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-500">
+              Made in Canada 🇨🇦 · Built in Ontario · Designed for Canadian households —
+              FareShare works worldwide with all currencies.
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-zinc-600">
+              Supports Canadian tax formats (HST, GST, PST). Privacy compliant under PIPEDA.
+              Canadian CDN prioritization for audiences we build for most.
+            </p>
+          </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:gap-12">
             <FooterLinkColumn title="Product" links={PRODUCT_LINKS} />
@@ -81,7 +92,7 @@ export function Footer() {
         </div>
 
         <p className="mt-10 text-xs text-zinc-600">
-          &copy; {new Date().getFullYear()} FareShare. All rights reserved.
+          &copy; {new Date().getFullYear()} FareShare. All rights reserved. Made in Canada.
         </p>
 
         <div className="mt-10 border-t border-white/5 pt-8">

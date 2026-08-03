@@ -21,6 +21,7 @@ export function CTASection() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [devConfirmUrl, setDevConfirmUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -48,6 +49,7 @@ export function CTASection() {
     event.preventDefault();
     setError("");
     setSuccess("");
+    setDevConfirmUrl("");
 
     if (honeypot.trim()) {
       return;
@@ -101,6 +103,7 @@ export function CTASection() {
       const payload = (await response.json()) as {
         error?: string;
         message?: string;
+        devConfirmUrl?: string;
       };
 
       if (!response.ok) {
@@ -110,6 +113,11 @@ export function CTASection() {
       }
 
       setSuccess(payload.message ?? "Check your email to confirm your spot on the waitlist.");
+      if (payload.devConfirmUrl) {
+        setDevConfirmUrl(payload.devConfirmUrl);
+      } else {
+        setDevConfirmUrl("");
+      }
       setEmail("");
       clearTurnstile();
       formStartedAtRef.current = Date.now();
@@ -220,6 +228,18 @@ export function CTASection() {
             {success ? (
               <p className="text-sm text-emerald-400" role="status">
                 {success}
+              </p>
+            ) : null}
+
+            {devConfirmUrl ? (
+              <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200/90">
+                Local email delivery failed (Outlook SMTP AUTH is often disabled). Confirm here:{" "}
+                <SafeLink
+                  href={devConfirmUrl}
+                  className="break-all text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  {devConfirmUrl}
+                </SafeLink>
               </p>
             ) : null}
 

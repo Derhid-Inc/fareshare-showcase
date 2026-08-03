@@ -2,7 +2,7 @@ export const PRIVACY_PILLARS = [
   {
     title: "Waitlist, not a data grab",
     description:
-      "Joining the launch list collects your email and basic anti-abuse signals — not a FareShare account, and not sold to advertisers.",
+      "Joining the launch list collects your email and basic anti-abuse signals — not a FareShare account, and not sold to advertisers. Handling aligns with PIPEDA principles: purpose-limited and accountable.",
   },
   {
     title: "Demos stay transient",
@@ -12,7 +12,7 @@ export const PRIVACY_PILLARS = [
   {
     title: "App privacy is separate",
     description:
-      "The mobile app has its own Privacy Policy for accounts, households, receipts, and payments once you sign up in-app.",
+      "The mobile app has its own Privacy Policy for accounts, households, receipts, and payments once you sign up in-app — with Canadian privacy expectations in mind.",
   },
 ] as const;
 

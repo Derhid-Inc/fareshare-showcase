@@ -6,7 +6,11 @@ export function getShowcaseSiteUrl(): string {
   return getSiteUrl();
 }
 
-export function isWaitlistEmailConfigured(): boolean {
+export function getResendApiKey(): string | null {
+  return process.env.RESEND_API_KEY?.trim() || null;
+}
+
+export function isWaitlistSmtpConfigured(): boolean {
   const user =
     process.env.WAITLIST_SMTP_USER?.trim() ??
     process.env.OUTLOOK_SMTP_USER?.trim();
@@ -15,6 +19,11 @@ export function isWaitlistEmailConfigured(): boolean {
     process.env.OUTLOOK_SMTP_PASSWORD?.trim();
 
   return Boolean(user && pass);
+}
+
+/** True when Resend or SMTP credentials are present. */
+export function isWaitlistEmailConfigured(): boolean {
+  return Boolean(getResendApiKey()) || isWaitlistSmtpConfigured();
 }
 
 export function getWaitlistFromEmail(): string | null {

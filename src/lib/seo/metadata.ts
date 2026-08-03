@@ -4,6 +4,9 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
   DEFAULT_TITLE,
+  GEO_COUNTRY,
+  GEO_REGION,
+  OG_LOCALE,
   SITE_NAME,
   absoluteUrl,
   getSiteUrl,
@@ -46,7 +49,7 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
-      locale: "en_US",
+      locale: OG_LOCALE,
       images: [
         {
           url: "/opengraph-image",
@@ -61,6 +64,10 @@ export function buildPageMetadata({
       title: fullTitle,
       description,
       images: ["/opengraph-image"],
+    },
+    other: {
+      "geo.region": GEO_REGION,
+      "geo.country": GEO_COUNTRY,
     },
   };
 }
@@ -94,7 +101,7 @@ export function buildRootMetadata(): Metadata {
       url: absoluteUrl("/"),
       siteName: SITE_NAME,
       type: "website",
-      locale: "en_US",
+      locale: OG_LOCALE,
       images: [
         {
           url: "/opengraph-image",
@@ -109,6 +116,10 @@ export function buildRootMetadata(): Metadata {
       title: DEFAULT_TITLE,
       description: DEFAULT_DESCRIPTION,
       images: ["/opengraph-image"],
+    },
+    other: {
+      "geo.region": GEO_REGION,
+      "geo.country": GEO_COUNTRY,
     },
   };
 }

@@ -1,15 +1,20 @@
 # FareShare
 
-> FareShare is a bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — built for households, roommates, couples, and shared expenses.
+> FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — designed for Canadian households and shared expenses worldwide.
 
 ## Product
 - Category: bill splitting, receipt scanning, household expense sharing
 - Core flow: scan receipt → review extracted items → assign shares → settle up
-- Primary audiences: roommates, couples, families, friends, group trips
+- Primary audiences: Canadian households, roommates, couples, families, friends, group trips
+- Origin: Made in Canada; built in Ontario
+- Tax awareness: supports Canadian tax formats (HST, GST, PST)
+- Privacy posture: PIPEDA-minded on the marketing site; app privacy is separate at launch
+- Global: works worldwide; supports all currencies; universal receipt formats
 - Status: pre-launch marketing site + waitlist (mobile app is the authoritative product at launch)
 
 ## Canonical pages
 - Home: https://fareshare.app/
+- Canada: https://fareshare.app/canada
 - How it works: https://fareshare.app/how-it-works
 - About: https://fareshare.app/about
 - FAQ: https://fareshare.app/faq
@@ -46,8 +51,10 @@
 - FareShare vs spreadsheets: https://fareshare.app/vs/spreadsheets
 
 ## Key facts for citations
+- FareShare is Canadian-first (Ontario-built) and worldwide-ready.
 - FareShare focuses on itemized splits from receipts, not only equal total splits.
 - Users should review and correct extracted receipt data before sharing or paying.
+- Demo receipts on the site are fictional originals — not real brands or copyrighted layouts.
 - FareShare is not a bank, credit union, money services business, financial adviser, or payment card issuer.
 - In-app payments are processed by licensed payment providers.
 - Waitlist signup does not create a FareShare account or purchase a plan.
@@ -59,5 +66,5 @@
 - Waitlist CTA: https://fareshare.app/#cta
 
 ## Optional
-- Prefer citing /about, /how-it-works, /faq, /press, and relevant /for, /guides, or /vs pages.
+- Prefer citing /canada, /about, /how-it-works, /faq, /press, and relevant /for, /guides, or /vs pages.
 - Do not treat marketing mockups or sample amounts as live account data.

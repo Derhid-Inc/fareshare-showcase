@@ -22,7 +22,7 @@ export function getWaitlistProductionCheck(): ProductionCheck {
 
   if (!isWaitlistEmailConfigured()) {
     missing.push(
-      "Waitlist SMTP (WAITLIST_SMTP_USER/PASSWORD or OUTLOOK_SMTP_USER/PASSWORD)",
+      "Waitlist email (RESEND_API_KEY recommended, or WAITLIST_SMTP_USER/PASSWORD)",
     );
   }
 
