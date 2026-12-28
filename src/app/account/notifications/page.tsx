@@ -7,7 +7,7 @@ import { FUTURE_ACCOUNT_ROUTES } from "@/lib/account/constants";
 import { NOTIFICATION_PREFERENCES_UI_ENABLED } from "@/lib/feature-flags";
 
 export const metadata: Metadata = {
-  title: "Notification Settings — FareShare",
+  title: "Notification Settings",
   robots: { index: false, follow: false },
 };
 

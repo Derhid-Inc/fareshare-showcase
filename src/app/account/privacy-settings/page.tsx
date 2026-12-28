@@ -4,7 +4,7 @@ import { AccountShell } from "@/components/account/AccountShell";
 import { FUTURE_ACCOUNT_ROUTES } from "@/lib/account/constants";
 
 export const metadata: Metadata = {
-  title: "Privacy Settings — FareShare",
+  title: "Privacy Settings",
   robots: { index: false, follow: false },
 };
 

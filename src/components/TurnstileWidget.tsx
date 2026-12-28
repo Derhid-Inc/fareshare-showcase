@@ -40,6 +40,7 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidget
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: "dark",
+        size: containerRef.current.clientWidth < 300 ? "compact" : "flexible",
         callback: (token) => onTokenRef.current(token),
         "expired-callback": () => onExpireRef.current?.(),
         "error-callback": () => onErrorRef.current?.(),
@@ -96,11 +97,12 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidget
         <Script
           src={TURNSTILE_SCRIPT_URL}
           strategy="afterInteractive"
-          onLoad={() => {
+          onReady={() => {
             renderWidgetRef.current();
           }}
+          onError={() => onErrorRef.current?.()}
         />
-        <div ref={containerRef} className="flex justify-center" />
+        <div ref={containerRef} className="flex w-full justify-center" />
       </>
     );
   },

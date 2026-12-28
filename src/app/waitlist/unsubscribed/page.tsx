@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { BackToFareShare } from "@/components/BackToFareShare";
 import { GlowButton } from "@/components/ui/GlowButton";
+import { SafeLink } from "@/components/ui/SafeLink";
 
 export const metadata: Metadata = {
   title: "Unsubscribed — FareShare waitlist",
@@ -38,12 +39,12 @@ export default async function WaitlistUnsubscribedPage({
 
         <div className="mt-8 flex flex-wrap gap-3">
           <GlowButton href="/#cta">Join again</GlowButton>
-          <a
+          <SafeLink
             href="/"
             className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
           >
             Back to FareShare
-          </a>
+          </SafeLink>
         </div>
       </div>
     </main>

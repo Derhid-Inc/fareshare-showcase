@@ -64,9 +64,9 @@ const OWED = round(withTax(18) + withTax(12));
 
 type Nav = (screen: ScreenId) => void;
 
-function ScreenBody({ children, tabs = false }: { children: ReactNode; tabs?: boolean }) {
+function ScreenBody({ children, tabs = false, className }: { children: ReactNode; tabs?: boolean; className?: string }) {
   return (
-    <div className={cn("no-scrollbar flex h-full flex-col gap-2.5 overflow-y-auto px-3.5 pt-1", tabs ? "pb-24" : "pb-5")}>
+    <div className={cn("no-scrollbar flex h-full flex-col gap-2.5 overflow-y-auto px-3.5 pt-1", tabs ? "pb-24" : "pb-5", className)}>
       {children}
     </div>
   );
@@ -106,18 +106,21 @@ function AppButton({
   onClick,
   variant = "primary",
   className,
+  disabled = false,
 }: {
   children: ReactNode;
   onClick?: () => void;
   variant?: "primary" | "outline" | "ghost";
   className?: string;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       className={cn(
-        "flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-[12px] font-medium transition-transform active:scale-[0.985]",
+        "flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-[12px] font-medium transition-transform active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50",
         variant === "primary" && "app-primary",
         variant === "outline" && "border border-accent-line text-ink hover:bg-accent-soft",
         variant === "ghost" && "text-ink hover:bg-white/[0.04]",
@@ -207,11 +210,11 @@ function Sheet({ title, hint, onClose, children }: { title: string; hint?: strin
   );
 }
 
-function HomeScreen({ go, onPay }: { go: Nav; onPay: () => void }) {
+function HomeScreen({ go, onPay, onOwed }: { go: Nav; onPay: () => void; onOwed: () => void }) {
   const [open, setOpen] = useState(false);
   const rows = [
     { label: "You owe", hint: "Owed by you", value: money(TO_PAY.total), tone: "text-negative", action: onPay },
-    { label: "You're owed", hint: "Owed to you", value: money(OWED), tone: "text-positive", action: () => go("items") },
+    { label: "You're owed", hint: "Owed to you", value: money(OWED), tone: "text-positive", action: onOwed },
     { label: "Needs you", hint: "Confirmations and open items", value: "2", tone: "text-pending", action: () => go("activity") },
   ];
 
@@ -415,7 +418,7 @@ function ReviewScreen({ go }: { go: Nav }) {
       </p>
       <div className="flex gap-2">
         <AppButton variant="ghost" className="flex-1" onClick={() => go("home")}>Discard</AppButton>
-        <AppButton className={cn("flex-[1.5]", !selected.length && "pointer-events-none opacity-50")} onClick={() => go("items")}>
+        <AppButton className="flex-[1.5]" disabled={!selected.length} onClick={() => go("items")}>
           Save · {selected.length}
         </AppButton>
       </div>
@@ -456,7 +459,7 @@ function ItemsScreen({
 
   return (
     <div className="relative h-full">
-      <ScreenBody tabs>
+      <ScreenBody tabs className={assigning ? "pb-64" : undefined}>
         <Header
           title="Items"
           trailing={
@@ -484,7 +487,15 @@ function ItemsScreen({
         {view === "mine" ? (
           <>
             {unassigned ? (
-              <button type="button" onClick={() => go("assign")} className="flex cursor-pointer items-center justify-between rounded-[16px] border border-pending-line bg-pending-soft px-2.5 py-1.5 text-[11px] font-bold text-pending">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = RECEIPT.items.find((item) => !owners[item.id].length);
+                  if (next) setPicked([next.id]);
+                  setPeople(["You", "Alex"]);
+                  go("assign");
+                }}
+                className="flex cursor-pointer items-center justify-between rounded-[16px] border border-pending-line bg-pending-soft px-2.5 py-1.5 text-[11px] font-bold text-pending">
                 {unassigned === 1 ? "1 item to assign" : `${unassigned} items to assign`}
                 <ChevronRight size={13} />
               </button>
@@ -631,7 +642,7 @@ function ItemsScreen({
             <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-negative">
               <Trash2 size={14} />
             </span>
-            <AppButton className="flex-1" onClick={finish}>Done</AppButton>
+            <AppButton className="flex-1" disabled={!picked.length || !people.length} onClick={finish}>Done</AppButton>
           </div>
         </div>
       ) : null}
@@ -689,12 +700,13 @@ function PayScreen({ go }: { go: Nav }) {
   );
 }
 
-function ActivityScreen() {
-  const [view, setView] = useState<"needs" | "history">("needs");
+function ActivityScreen({ paid = false }: { paid?: boolean }) {
+  const [view, setView] = useState<"needs" | "history">(paid ? "history" : "needs");
   const [status, setStatus] = useState<"open" | "Settled" | "Denied">("open");
   const [review, setReview] = useState(true);
   const needs = (status === "open" ? 1 : 0) + (review ? 1 : 0);
   const history = [
+    ...(paid ? [{ name: TO_PAY.from, incoming: false, merchant: TO_PAY.merchant, when: "now", status: "Pending", amount: TO_PAY.total }] : []),
     ...(status !== "open" ? [{ name: "Alex", incoming: true, merchant: RECEIPT.merchant, when: "now", status, amount: withTax(18) }] : []),
     { name: "Sam", incoming: false, merchant: "Corner Market", when: "2d ago", status: "Settled", amount: 9.6 },
     { name: "Jordan", incoming: true, merchant: "Parking", when: "1w ago", status: "Settled", amount: 6 },
@@ -874,6 +886,7 @@ function FriendsScreen({ go }: { go: Nav }) {
 /** An interactive, sample-data recreation of the mobile app. */
 export function AppSimulator({ screen, onNavigate }: { screen: ScreenId; onNavigate: Nav }) {
   const [itemsView, setItemsView] = useState<"mine" | "pay">("mine");
+  const [paid, setPaid] = useState(false);
   const go: Nav = (next) => {
     if (next === "assign") setItemsView("mine");
     onNavigate(next);
@@ -890,6 +903,10 @@ export function AppSimulator({ screen, onNavigate }: { screen: ScreenId; onNavig
               setItemsView("pay");
               onNavigate("items");
             }}
+            onOwed={() => {
+              setItemsView("mine");
+              onNavigate("items");
+            }}
           />
         ) : null}
         {screen === "scan" ? <ScanScreen go={go} /> : null}
@@ -897,8 +914,16 @@ export function AppSimulator({ screen, onNavigate }: { screen: ScreenId; onNavig
         {screen === "items" || screen === "assign" ? (
           <ItemsScreen go={go} view={screen === "assign" ? "mine" : itemsView} setView={setItemsView} assigning={screen === "assign"} />
         ) : null}
-        {screen === "pay" ? <PayScreen go={(next) => { if (next === "items") setItemsView("pay"); go(next); }} /> : null}
-        {screen === "activity" ? <ActivityScreen /> : null}
+        {screen === "pay" ? (
+          <PayScreen
+            go={(next) => {
+              if (next === "items") setItemsView("pay");
+              if (next === "activity") setPaid(true);
+              go(next);
+            }}
+          />
+        ) : null}
+        {screen === "activity" ? <ActivityScreen paid={paid} /> : null}
         {screen === "account" ? <AccountScreen go={go} /> : null}
         {screen === "friends" ? <FriendsScreen go={go} /> : null}
       </div>

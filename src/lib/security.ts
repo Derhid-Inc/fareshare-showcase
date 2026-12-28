@@ -75,6 +75,7 @@ export function buildMailtoHref(
     params.set("body", sanitizeTextInput(options.body, { maxLength: 2000 }));
   }
 
-  const query = params.toString();
+  // Mail clients show "+" literally, so encode spaces as %20.
+  const query = params.toString().replace(/\+/g, "%20");
   return query ? `mailto:${email}?${query}` : `mailto:${email}`;
 }

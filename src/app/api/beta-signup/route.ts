@@ -123,7 +123,10 @@ export async function POST(request: Request) {
     console.error("[waitlist] signup failed:", error);
 
     const message = error instanceof Error ? error.message : "";
-    if (/535|EAUTH|Authentication unsuccessful|basic authentication/i.test(message)) {
+    if (
+      process.env.NODE_ENV !== "production" &&
+      /535|EAUTH|Authentication unsuccessful|basic authentication/i.test(message)
+    ) {
       return jsonError(
         "Confirmation email could not be sent. Email login is blocked by the mail provider — check SMTP settings.",
         500,

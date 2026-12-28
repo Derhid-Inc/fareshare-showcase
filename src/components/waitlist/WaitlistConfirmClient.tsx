@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { BackToFareShare } from "@/components/BackToFareShare";
 import { GlowButton } from "@/components/ui/GlowButton";
+import { SafeLink } from "@/components/ui/SafeLink";
 
 export default function WaitlistConfirmClient({ token }: { token: string }) {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
           router.push("/waitlist/error?reason=invalid");
           return;
         }
-        router.push("/waitlist/error?reason=unavailable");
+        router.push(status === 429 ? "/waitlist/error?reason=limited" : "/waitlist/error?reason=unavailable");
         return;
       }
 
@@ -49,8 +50,6 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
       }
     } catch {
       setError("Unable to confirm right now. Please try again later.");
-      router.push("/waitlist/error?reason=unavailable");
-    } finally {
       setSubmitting(false);
     }
   }
@@ -93,12 +92,12 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
         </div>
 
         <div className="mt-6">
-          <a
+          <SafeLink
             href="/#cta"
             className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
           >
             Join again
-          </a>
+          </SafeLink>
         </div>
       </div>
     </main>

@@ -3,7 +3,7 @@ import "server-only";
 import { createHash } from "crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { createWaitlistToken } from "@/lib/waitlist/tokens";
+import { createWaitlistToken, deriveUnsubscribeToken } from "@/lib/waitlist/tokens";
 import type {
   WaitlistSignupRow,
   WaitlistSignupWithTokens,
@@ -79,7 +79,7 @@ export async function insertPendingWaitlistSignup(
   },
 ): Promise<WaitlistSignupWithTokens> {
   const confirmationToken = createWaitlistToken();
-  const unsubscribeToken = createWaitlistToken();
+  const unsubscribeToken = deriveUnsubscribeToken(confirmationToken);
   const confirmationTokenHash = hashWaitlistToken(confirmationToken);
   const unsubscribeTokenHash = hashWaitlistToken(unsubscribeToken);
 
@@ -116,7 +116,7 @@ export async function resetWaitlistSignupToPending(
   id: string,
 ): Promise<WaitlistSignupWithTokens> {
   const confirmationToken = createWaitlistToken();
-  const unsubscribeToken = createWaitlistToken();
+  const unsubscribeToken = deriveUnsubscribeToken(confirmationToken);
   const confirmationTokenHash = hashWaitlistToken(confirmationToken);
   const unsubscribeTokenHash = hashWaitlistToken(unsubscribeToken);
 
@@ -162,31 +162,40 @@ export async function markConfirmationEmailSent(
   }
 }
 
+/** Returns the unsubscribe token, or null if the signup was no longer pending. */
 export async function confirmWaitlistSignup(
   supabase: SupabaseClient,
-  id: string,
-): Promise<string> {
-  const unsubscribeToken = createWaitlistToken();
-  const unsubscribeTokenHash = hashWaitlistToken(unsubscribeToken);
+  signup: WaitlistSignupRow,
+  confirmationToken: string,
+): Promise<string | null> {
+  const derived = deriveUnsubscribeToken(confirmationToken);
+  // Older signups used an independent token that can't be recovered.
+  const unsubscribeToken =
+    hashWaitlistToken(derived) === signup.unsubscribe_token_hash
+      ? derived
+      : createWaitlistToken();
   const now = new Date().toISOString();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("beta_signups")
     .update({
       status: "confirmed" satisfies WaitlistStatus,
       confirmed_at: now,
-      confirmation_token_hash: null,
-      unsubscribe_token_hash: unsubscribeTokenHash,
+      // Keep the confirmation hash so a repeat visit reports "already confirmed".
+      unsubscribe_token_hash: hashWaitlistToken(unsubscribeToken),
       confirmation_token: null,
       unsubscribe_token: null,
       unsubscribed_at: null,
     })
-    .eq("id", id);
+    .eq("id", signup.id)
+    .eq("status", "pending")
+    .eq("confirmation_token_hash", hashWaitlistToken(confirmationToken))
+    .select("id");
 
   if (error) {
     throw new Error(error.message);
   }
 
-  return unsubscribeToken;
+  return data?.length ? unsubscribeToken : null;
 }
 
 export async function unsubscribeWaitlistSignup(
@@ -200,7 +209,7 @@ export async function unsubscribeWaitlistSignup(
       status: "unsubscribed",
       unsubscribed_at: now,
       confirmation_token_hash: null,
-      unsubscribe_token_hash: null,
+      // Keep the unsubscribe hash so a repeat visit reports "already unsubscribed".
       confirmation_token: null,
       unsubscribe_token: null,
     })

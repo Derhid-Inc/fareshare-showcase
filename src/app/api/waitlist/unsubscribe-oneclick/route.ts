@@ -57,7 +57,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 
-  await unsubscribeWaitlistByToken(supabase, parsed.data);
+  try {
+    await unsubscribeWaitlistByToken(supabase, parsed.data);
+  } catch (error) {
+    console.error("[waitlist] one-click unsubscribe failed:", error);
+    return NextResponse.json({ ok: false }, { status: 503 });
+  }
 
   // Always return 200 for unsubscribe one-click.
   return NextResponse.json({ ok: true });

@@ -202,7 +202,11 @@ export async function confirmWaitlistByToken(
     return "invalid";
   }
 
-  const unsubscribeToken = await confirmWaitlistSignup(supabase, signup.id);
+  const unsubscribeToken = await confirmWaitlistSignup(supabase, signup, token);
+  if (!unsubscribeToken) {
+    const current = await findWaitlistSignupByConfirmationToken(supabase, token);
+    return current?.status === "confirmed" ? "already_confirmed" : "invalid";
+  }
   await sendWaitlistWelcomeEmail(signup, unsubscribeToken);
   return "confirmed";
 }

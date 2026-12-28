@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/account/constants";
 import { buildMailtoHref } from "@/lib/security";
 
 export const metadata: Metadata = {
-  title: "Help & Support — FareShare",
+  title: "Help & Support",
   robots: { index: false, follow: false },
 };
 

@@ -50,8 +50,21 @@ export function CsrfProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshToken();
-  }, [refreshToken]);
+    let cancelled = false;
+    fetchCsrfToken()
+      .then((nextToken) => {
+        if (!cancelled) setToken(nextToken);
+      })
+      .catch(() => {
+        if (!cancelled) setError("Unable to initialize secure form.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const value = useMemo<CsrfContextValue>(
     () => ({

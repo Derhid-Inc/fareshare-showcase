@@ -3,7 +3,7 @@ import { AccountPlaceholder } from "@/components/account/AccountPlaceholder";
 import { AccountShell } from "@/components/account/AccountShell";
 
 export const metadata: Metadata = {
-  title: "Subscription — FareShare",
+  title: "Subscription",
   robots: { index: false, follow: false },
 };
 

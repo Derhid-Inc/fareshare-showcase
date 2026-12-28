@@ -4,7 +4,7 @@ import { BackToFareShare } from "@/components/BackToFareShare";
 import { GlowButton } from "@/components/ui/GlowButton";
 
 export const metadata: Metadata = {
-  title: "Waitlist confirmed — FareShare",
+  title: "Waitlist confirmed",
   robots: { index: false, follow: false },
 };
 

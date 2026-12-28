@@ -7,7 +7,7 @@ import { FUTURE_ACCOUNT_ROUTES } from "@/lib/account/constants";
 import { SECURE_LOGIN_UI_ENABLED } from "@/lib/feature-flags";
 
 export const metadata: Metadata = {
-  title: "Two-Factor Authentication — FareShare",
+  title: "Two-Factor Authentication",
   robots: { index: false, follow: false },
 };
 

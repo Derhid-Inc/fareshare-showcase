@@ -14,6 +14,7 @@ import {
 import { useCsrfToken } from "@/components/CsrfProvider";
 import { COMING_SOON_COPY } from "@/lib/marketing-content";
 import { CSRF_HEADER_NAME } from "@/lib/csrf/constants";
+import { sanitizeEmail } from "@/lib/security";
 
 type WaitlistSuccess = {
   badge: string;
@@ -31,7 +32,7 @@ export function CTASection() {
   const [submitting, setSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
-  const formStartedAtRef = useRef(Date.now());
+  const formStartedAtRef = useRef(0);
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   const turnstileRequired = isTurnstileEnabled();
   const { token, loading: csrfLoading, error: csrfError, refreshToken } = useCsrfToken();
@@ -78,9 +79,10 @@ export function CTASection() {
 
   // If the page sat open too long, refresh timing when the user engages.
   function markFormActive() {
-    const age = Date.now() - formStartedAtRef.current;
-    if (age > 10 * 60 * 1000) {
-      formStartedAtRef.current = Date.now();
+    const now = Date.now();
+    if (now - formStartedAtRef.current > 10 * 60 * 1000) {
+      // Keep the refreshed start past the server's minimum fill time.
+      formStartedAtRef.current = now - 10 * 1000;
     }
   }
 
@@ -89,8 +91,21 @@ export function CTASection() {
     turnstileRef.current?.reset();
   }
 
+  function handleTurnstileError() {
+    setTurnstileToken("");
+    setError("Verification couldn't load. Refresh the page and try again.");
+  }
+
+  function resetForm() {
+    setSuccess(null);
+    setError("");
+    setDevConfirmUrl("");
+    setTurnstileToken("");
+    setHoneypot("");
+    formStartedAtRef.current = Date.now() - 10 * 1000;
+  }
+
   const canSubmit =
-    Boolean(token) &&
     !csrfLoading &&
     !submitting &&
     (!turnstileRequired || Boolean(turnstileToken));
@@ -117,8 +132,8 @@ export function CTASection() {
       return;
     }
 
-    if (!token) {
-      setError(csrfError ?? "Secure form is still loading. Try again.");
+    if (!sanitizeEmail(submittedEmail)) {
+      setError("Enter a valid email address.");
       return;
     }
 
@@ -133,7 +148,7 @@ export function CTASection() {
       let activeToken: string | null = token ?? (await refreshToken());
 
       if (!activeToken) {
-        setError(csrfError ?? "Secure form is still loading. Try again.");
+        setError("Unable to initialize secure form. Please try again.");
         return;
       }
 
@@ -155,7 +170,13 @@ export function CTASection() {
 
       let response = await submit(activeToken);
 
-      if (response.status === 403) {
+      const csrfRejected =
+        response.status === 403 &&
+        /csrf/i.test(
+          ((await response.clone().json().catch(() => ({}))) as { error?: string }).error ?? "",
+        );
+
+      if (csrfRejected) {
         activeToken = await refreshToken();
         if (activeToken) {
           response = await submit(activeToken);
@@ -196,6 +217,8 @@ export function CTASection() {
     }
   }
 
+  const visibleError = error || (csrfError ? "Unable to initialize secure form. Submit to try again." : "");
+
   return (
     <section id="cta" className="relative overflow-hidden border-t border-line py-16 md:py-24">
       <div className="atmosphere left-1/2 top-0 -ml-[320px] h-[640px] w-[640px]" />
@@ -229,6 +252,13 @@ export function CTASection() {
                   </SafeLink>
                 </p>
               ) : null}
+              <button
+                type="button"
+                onClick={resetForm}
+                className="mt-5 cursor-pointer text-sm font-semibold text-accent hover:text-positive"
+              >
+                Use a different email
+              </button>
             </div>
           ) : (
             <>
@@ -250,17 +280,25 @@ export function CTASection() {
                   onFocus={markFormActive}
                   placeholder="you@example.com"
                   disabled={submitting || csrfLoading}
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={error ? "beta-email-error" : "beta-confirm-hint"}
+                  aria-invalid={visibleError ? true : undefined}
+                  aria-describedby={visibleError ? "beta-email-error" : "beta-confirm-hint"}
                   className="-mt-1 min-h-12 w-full rounded-[20px] border border-line-strong bg-canvas px-4 text-base text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none disabled:opacity-60"
                 />
-                {error ? (
+                {visibleError ? (
                   <p id="beta-email-error" className="text-sm text-negative" role="alert">
-                    {error}
+                    {visibleError}
                   </p>
                 ) : null}
                 {turnstileRequired ? (
-                  <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} onExpire={clearTurnstile} onError={clearTurnstile} />
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    onToken={(value) => {
+                      setTurnstileToken(value);
+                      setError((current) => (current.startsWith("Verification couldn't load") ? "" : current));
+                    }}
+                    onExpire={clearTurnstile}
+                    onError={handleTurnstileError}
+                  />
                 ) : null}
                 <GlowButton type="submit" size="lg" className="w-full" disabled={!canSubmit}>
                   {submitting ? "Submitting..." : COMING_SOON_COPY.waitlistButton}

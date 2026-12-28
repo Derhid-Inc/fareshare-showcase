@@ -7,7 +7,7 @@ import { FUTURE_ACCOUNT_ROUTES } from "@/lib/account/constants";
 import { SESSION_MANAGEMENT_UI_ENABLED } from "@/lib/feature-flags";
 
 export const metadata: Metadata = {
-  title: "Session Management — FareShare",
+  title: "Session Management",
   robots: { index: false, follow: false },
 };
 
