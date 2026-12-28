@@ -2,7 +2,7 @@
   "name": "FareShare",
   "url": "https://fareshare.app",
   "tagline": "Split life's costs. Effortlessly.",
-  "definition": "FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — designed for Canadian households and shared expenses worldwide.",
+  "definition": "FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people review and save them, assign shares, and track settlement — designed for Canadian households. FareShare does not move money.",
   "origin": {
     "country": "Canada",
     "region": "Ontario",
@@ -10,18 +10,18 @@
       "Made in Canada",
       "Built in Ontario",
       "Designed for Canadian households",
-      "Supports Canadian tax formats (HST, GST, PST)",
-      "Privacy compliant under PIPEDA"
+      "Reviews Canadian tax lines such as HST on CAD receipts",
+      "Privacy handling aligned with PIPEDA"
     ]
   },
   "global": [
-    "FareShare works worldwide",
-    "Supports all currencies",
-    "Universal receipt formats"
+    "Same scan, review, save, and assign flow for everyday receipts",
+    "CAD-first totals for Canadian households",
+    "Interac e-Transfer settlement in Canada"
   ],
   "category": ["bill splitting", "receipt scanning", "household expense sharing"],
   "status": "pre-launch",
-  "coreFlow": ["scan", "review", "assign", "settle"],
+  "coreFlow": ["scan", "review", "save", "assign", "settle"],
   "audiences": ["roommates", "couples", "families", "friends", "group trips", "Canadian households"],
   "not": [
     "bank",

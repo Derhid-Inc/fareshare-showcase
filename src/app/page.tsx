@@ -1,15 +1,7 @@
 import { Navbar } from "@/components/Navbar";
-import { EarlyAccessBanner } from "@/components/EarlyAccessBanner";
 import { HeroSection } from "@/components/HeroSection";
-import { ScanExperience } from "@/components/ScanExperience";
-import { ItemReview } from "@/components/ItemReview";
-import { AssignmentFlow } from "@/components/AssignmentFlow";
-import { FeaturesShowcase } from "@/components/FeaturesShowcase";
-import { DashboardSection } from "@/components/DashboardSection";
-import { PrivacyTrust } from "@/components/PrivacyTrust";
-import { CanadaFocusSection } from "@/components/CanadaFocusSection";
-import { LaunchSection } from "@/components/LaunchSection";
-import { AppPreview } from "@/components/AppPreview";
+import { FlowSection } from "@/components/FlowSection";
+import { DetailsSection } from "@/components/DetailsSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -37,19 +29,11 @@ export default function Home() {
           buildSoftwareApplicationJsonLd(),
         ]}
       />
-      <EarlyAccessBanner />
       <Navbar />
       <main>
         <HeroSection />
-        <ScanExperience />
-        <ItemReview />
-        <AssignmentFlow />
-        <FeaturesShowcase />
-        <DashboardSection />
-        <PrivacyTrust />
-        <CanadaFocusSection />
-        <LaunchSection />
-        <AppPreview />
+        <FlowSection />
+        <DetailsSection />
         <CTASection />
       </main>
       <Footer />

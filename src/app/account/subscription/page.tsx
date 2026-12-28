@@ -11,9 +11,9 @@ export default function AccountSubscriptionPage() {
   return (
     <AccountShell
       title="Subscription"
-      description="Plan management will be available once billing launches."
+      description="Plan details will be shared before launch. This website does not sell subscriptions."
     >
-      <AccountPlaceholder message="This screen is reserved for a future release. No subscriptions are active yet." />
+      <AccountPlaceholder message="No plans are sold on this website. Join the waitlist for launch updates." />
     </AccountShell>
   );
 }

@@ -20,7 +20,7 @@ export default function AccountSecurityPage() {
 
   return (
     <AccountShell title={title}>
-      <AccountPlaceholder message="Two-factor authentication is not available yet. This route is scaffolded for a future release." />
+      <AccountPlaceholder message="Secure Login lives in the FareShare mobile app. This website is for marketing and waitlist signup." />
     </AccountShell>
   );
 }

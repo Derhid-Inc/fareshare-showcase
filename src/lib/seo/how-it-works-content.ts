@@ -1,49 +1,49 @@
 export const HOW_IT_WORKS_INTRO =
-  "FareShare follows one clear path: scan a receipt, review what was extracted, assign each share to the right person, and settle up together.";
+  "Scan a receipt, review the items, assign them to friends, and settle with Interac e-Transfer.";
 
 export const HOW_IT_WORKS_STEPS = [
   {
     id: "scan",
-    title: "1. Scan the receipt",
-    summary: "Capture every line in seconds.",
-    body: "Use your camera to capture a receipt, or enter items manually when there is no paper trail. FareShare is designed to read merchants, dates, line items, and totals so you start from the real bill — not a blank split.",
+    title: "1. Scan",
+    summary: "Camera, upload, or manual entry",
+    body: "Tap the scan button in the middle of the tab bar. Capture the receipt, or upload a photo. Long-press scan to add an expense manually.",
     points: [
-      "Camera capture for paper receipts",
-      "Manual entry when you need it",
-      "Built for groceries, restaurants, and everyday spends",
+      "Camera capture with flash",
+      "Upload a receipt image",
+      "Add expense with a name, price, date, and category",
     ],
   },
   {
     id: "review",
-    title: "2. Review extracted items",
-    summary: "You stay in control before anything is shared.",
-    body: "Smart extraction can miss or misread lines. FareShare surfaces items for review so you can fix names, prices, and categories before anyone else sees the bill. Accuracy remains your responsibility — that is intentional.",
+    title: "2. Review",
+    summary: "Check before you save",
+    body: "Review receipt lists what was read. Scans can be wrong, so check each item before saving it to Items.",
     points: [
-      "Edit item names and amounts",
-      "Flag low-confidence reads",
-      "Confirm totals before assigning",
+      "Tap to include or exclude an item",
+      "Edit name, quantity, price, and category",
+      "Apply or remove tax, and add missing items",
     ],
   },
   {
     id: "assign",
-    title: "3. Assign shares",
-    summary: "Fair splits at the item level.",
-    body: "Assign each line to the right person — full items, shared lines, or household cost sharing. Invite friends outside your home for one-off dinners and trips, or keep recurring household expenses in one shared place.",
+    title: "3. Assign",
+    summary: "One person or shared",
+    body: "Open a receipt in Items, tap an item, and pick who shares it. Shared items split evenly. Add friends by username from Account.",
     points: [
-      "Per-item assignment",
-      "Household and ad-hoc groups",
-      "Clear history per receipt",
+      "Assign several items at once",
+      "Assign to all or split evenly",
+      "Friends can flag an item for review",
     ],
   },
   {
     id: "settle",
-    title: "4. Settle up",
-    summary: "Know what you owe — and what you are owed.",
-    body: "Track balances, reminders, and payment status in one place. In-app payments are processed by licensed payment providers; FareShare records settlement status and does not act as a bank.",
+    title: "4. Settle",
+    summary: "Interac e-Transfer from your bank",
+    body: "Open To pay, copy the Interac details, and send the transfer from your bank. Tap I've Paid, and the bill owner confirms it in Activity. FareShare does not move money.",
     points: [
-      "See owed and owing at a glance",
-      "Payment confirmations and activity",
-      "Records you can revisit later",
+      "See what you owe and what you're owed on Home",
+      "Open your banking app from the instructions",
+      "Confirm or deny payments, and check History later",
     ],
   },
 ] as const;

@@ -13,7 +13,7 @@ export default function AccountPrivacySettingsPage() {
 
   return (
     <AccountShell title={title}>
-      <AccountPlaceholder message="Privacy preferences are not available yet. Read our Privacy Policy for current data practices." />
+      <AccountPlaceholder message="Website privacy practices are in our Privacy Policy. App privacy controls live in the FareShare mobile app at launch." />
     </AccountShell>
   );
 }

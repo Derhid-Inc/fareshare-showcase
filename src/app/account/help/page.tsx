@@ -17,11 +17,11 @@ export default function AccountHelpPage() {
   return (
     <AccountShell
       title="Help & Support"
-      description="Reach our team directly. FAQ and in-app tickets are coming in a future release."
+      description="Reach our team directly. In-app help lives in the FareShare mobile app at launch."
     >
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-        <p className="text-sm leading-relaxed text-zinc-400">
-          For early access questions, billing help, or feedback, email us and we will
+      <div className="app-card p-6">
+        <p className="text-sm leading-relaxed text-ink-soft">
+          For waitlist questions, product feedback, or support, email us and we will
           respond as soon as we can.
         </p>
         <p className="mt-4 text-sm font-medium text-zinc-300">{SUPPORT_EMAIL}</p>

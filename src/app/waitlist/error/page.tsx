@@ -23,7 +23,7 @@ export default async function WaitlistErrorPage({
   const message = REASON_COPY[reason ?? ""] ?? REASON_COPY.invalid;
 
   return (
-    <main className="min-h-screen bg-[#0a0a0b] px-6 py-16 text-white">
+    <main className="min-h-screen bg-canvas px-6 py-16 text-white">
       <div className="mx-auto max-w-xl">
         <BackToFareShare className="mb-10" />
 
@@ -36,13 +36,13 @@ export default async function WaitlistErrorPage({
         >
           We couldn&apos;t complete that request
         </h1>
-        <p className="mt-4 text-base leading-7 text-zinc-400">{message}</p>
+        <p className="mt-4 text-base leading-7 text-ink-soft">{message}</p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <GlowButton href="/#cta">Join the waitlist</GlowButton>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
+            className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
           >
             Back to FareShare
           </a>

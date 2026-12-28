@@ -16,20 +16,20 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "Splitwise is widely used for tracking shared balances. FareShare is a pre-launch bill-splitting product focused on scanning receipts and assigning shares per line item, especially for households.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "reviewed",
         title: "Last reviewed",
         paragraphs: [
-          "This comparison was last reviewed on July 19, 2026. FareShare is pre-launch; Splitwise features may change. We update this page when our positioning or public facts change.",
+          "This comparison was last reviewed on December 23, 2026. FareShare is pre-launch; Splitwise features may change. We update this page when our positioning or public facts change.",
         ],
       },
       {
         id: "summary",
         title: "Quick summary",
         paragraphs: [
-          "Splitwise helped popularize shared expense balances and group IOUs. FareShare is building around a different starting point: the receipt itself — scan, review line items, assign shares, then settle.",
+          "Splitwise helped popularize shared expense balances and group IOUs. FareShare is building around a different starting point: the receipt itself — scan, review and save line items, assign shares, then settle with Interac.",
           "Neither approach is universally “better.” The right tool depends on whether your pain is balance tracking, receipt itemization, or household rhythm.",
         ],
       },
@@ -49,7 +49,7 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "Where FareShare is focused",
         paragraphs: [
-          "FareShare emphasizes getting from a physical or photo receipt to an itemized, assignable bill — with review before sharing — and household use cases as a primary design center.",
+          "FareShare emphasizes getting from a physical or photo receipt to an itemized, assignable bill — with review before saving — and household use cases as a primary design center.",
         ],
         bullets: [
           "Receipt scanning into line items",
@@ -98,7 +98,7 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
     eyebrow: "Compare",
     title: "FareShare vs Venmo",
     description:
-      "Venmo moves money. FareShare is being built to figure out who owes what from receipts first — then settle. Here’s how they differ.",
+      "Venmo moves money. FareShare figures out who owes what from receipts, then tracks Interac settlement. Here’s how they differ.",
     keywords: [
       "FareShare vs Venmo",
       "Venmo for splitting bills",
@@ -107,13 +107,13 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "Venmo is a payments app for sending money. FareShare is a pre-launch bill-splitting product focused on scanning receipts and assigning itemized shares before settlement.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "reviewed",
         title: "Last reviewed",
         paragraphs: [
-          "This comparison was last reviewed on July 19, 2026. Availability and features vary by region and product updates.",
+          "This comparison was last reviewed on December 23, 2026. Availability and features vary by region and product updates.",
         ],
       },
       {
@@ -121,7 +121,7 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
         title: "Different jobs",
         paragraphs: [
           "Venmo excels at transferring money between people. It does not replace the hard part of many shared bills: turning a receipt into fair shares.",
-          "FareShare is aimed at that earlier job — itemized clarity — with settlement flows handled through licensed payment providers when available. FareShare is not a Venmo replacement for general peer payments.",
+          "FareShare is aimed at that earlier job — itemized clarity — then Interac e-Transfer instructions and confirmation. FareShare does not move money and is not a Venmo replacement for general peer payments.",
         ],
       },
       {
@@ -143,7 +143,7 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
       {
         question: "Does FareShare replace Venmo?",
         answer:
-          "No. FareShare focuses on receipt-based splitting and settlement records. Peer payment apps remain useful for moving money; FareShare is not positioning itself as a general-purpose payments social network.",
+          "No. FareShare focuses on receipt-based splitting and settlement records. People still send Interac from their bank. FareShare does not move money and is not a general-purpose payments social network.",
       },
     ],
     relatedLinks: [
@@ -173,12 +173,12 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "Spreadsheets can track shared expenses manually. FareShare is being built to start from receipts and itemized assignment so households spend less time maintaining a ledger by hand.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "reviewed",
         title: "Last reviewed",
-        paragraphs: ["This comparison was last reviewed on July 19, 2026."],
+        paragraphs: ["This comparison was last reviewed on December 23, 2026."],
       },
       {
         id: "sheets",
@@ -198,7 +198,7 @@ export const VS_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "FareShare’s bet",
         paragraphs: [
-          "Start from the receipt, review extracted lines, assign shares, settle. Less empty rows, more shared context. Spreadsheets remain excellent for budgets; they are a weak default UI for weekly grocery fairness.",
+          "Start from the receipt, review and save extracted lines, assign shares, settle with Interac. Less empty rows, more shared context. Spreadsheets remain excellent for budgets; they are a weak default UI for weekly grocery fairness.",
         ],
       },
     ],

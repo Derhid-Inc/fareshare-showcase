@@ -11,9 +11,9 @@ export default function AccountProfilePage() {
   return (
     <AccountShell
       title="Profile"
-      description="Profile settings will be available once sign-in launches."
+      description="Account profiles live in the FareShare mobile app at launch."
     >
-      <AccountPlaceholder message="This screen is reserved for a future release. No profile data is stored yet." />
+      <AccountPlaceholder message="This website is for marketing and waitlist signup. Profile settings are not available here." />
     </AccountShell>
   );
 }

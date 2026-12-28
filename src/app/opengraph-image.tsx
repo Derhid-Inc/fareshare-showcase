@@ -65,7 +65,7 @@ export default function OpenGraphImage() {
               maxWidth: 820,
             }}
           >
-            Scan receipts. Extract items. Assign shares. Settle up together.
+            Scan receipts. Review and save. Assign shares. Settle with Interac.
           </div>
         </div>
 

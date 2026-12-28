@@ -1,9 +1,8 @@
+import { ContentSection } from "@/components/marketing/ContentBlocks";
 import { MarketingContentPage } from "@/components/marketing/MarketingContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
-  CANADA_CDN_NOTE,
   CANADA_FICTIONAL_EXAMPLES,
-  CANADA_GLOBAL_SIGNALS,
   CANADA_IDENTITY_SIGNALS,
   CANADA_PAGE,
   CANADA_SECTIONS,
@@ -18,12 +17,12 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "FareShare for Canada",
   description:
-    "Canadian-first bill splitting from Ontario: HST, GST, and PST-aware receipt logic, PIPEDA-minded privacy, household use cases, and worldwide currency support.",
+    "Canadian-first bill splitting from Ontario: CAD receipts, tax-line review, PIPEDA-minded privacy, household use cases, and Interac settlement.",
   path: "/canada",
   keywords: [
     "FareShare Canada",
     "Canadian bill splitting",
-    "HST GST PST receipt split",
+    "HST receipt review",
     "PIPEDA expense app",
     "Ontario roommate expenses",
     "split grocery receipt Canada",
@@ -62,88 +61,35 @@ export default function CanadaPage() {
       >
         <div className="flex flex-wrap gap-2">
           {CANADA_IDENTITY_SIGNALS.map((signal) => (
-            <span
-              key={signal}
-              className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300"
-            >
+            <span key={signal} className="app-chip">
               {signal}
             </span>
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {CANADA_GLOBAL_SIGNALS.map((signal) => (
-            <span
-              key={signal}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-400"
-            >
-              {signal}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-12 space-y-10">
+        <div className="mt-10 space-y-9">
           {CANADA_SECTIONS.map((section) => (
-            <section key={section.id} id={section.id}>
-              <h2
-                className="text-xl font-semibold text-zinc-100"
-                style={{ fontFamily: "var(--font-syne)" }}
-              >
-                {section.title}
-              </h2>
-              <div className="mt-4 space-y-3">
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-sm leading-relaxed text-zinc-400 md:text-base"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </section>
+            <ContentSection key={section.id} {...section} />
           ))}
         </div>
 
-        <section id="examples" className="mt-14">
-          <h2
-            className="text-xl font-semibold text-zinc-100"
-            style={{ fontFamily: "var(--font-syne)" }}
-          >
-            Original fictional examples
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-500 md:text-base">
-            These samples are fully invented for illustration. They are not real receipts, not
-            real businesses, and not copies of any copyrighted layout.
+        <section id="examples" className="mt-12">
+          <h2 className="font-display text-xl font-bold text-ink">Sample receipts</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            Fictional examples. These are not real receipts or businesses.
           </p>
 
-          <div className="mt-8 space-y-6">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {CANADA_FICTIONAL_EXAMPLES.map((example) => (
-              <article
-                key={example.id}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
-              >
-                <div className="border-b border-white/5 px-5 py-4">
-                  <h3 className="text-sm font-semibold text-zinc-200">{example.title}</h3>
-                  <p className="mt-1 text-xs text-zinc-500">{example.caption}</p>
-                </div>
-                <pre className="overflow-x-auto px-5 py-4 font-mono text-[11px] leading-relaxed text-zinc-400 md:text-xs">
+              <article key={example.id} className="app-card overflow-hidden">
+                <h3 className="border-b border-line px-4 py-3 text-sm font-bold text-ink">{example.title}</h3>
+                <pre className="overflow-x-auto px-4 py-3 font-mono text-[11px] leading-relaxed text-ink-soft">
                   {example.lines.join("\n")}
                 </pre>
               </article>
             ))}
           </div>
         </section>
-
-        <aside className="mt-12 rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.04] p-6">
-          <h2
-            className="text-lg font-semibold text-zinc-100"
-            style={{ fontFamily: "var(--font-syne)" }}
-          >
-            Canadian CDN prioritization
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">{CANADA_CDN_NOTE}</p>
-        </aside>
       </MarketingContentPage>
     </>
   );

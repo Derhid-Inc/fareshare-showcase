@@ -32,10 +32,9 @@ export function FareShareLogo({
 export function FareShareWordmark({ className }: { className?: string }) {
   return (
     <span
-      className={cn("font-display text-xl font-bold tracking-tight", className)}
-      style={{ fontFamily: "var(--font-syne)" }}
+      className={cn("font-display text-xl font-bold tracking-[-0.02em] text-accent", className)}
     >
-      Fare<span className="text-emerald-400">Share</span>
+      FareShare
     </span>
   );
 }

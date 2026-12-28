@@ -4,9 +4,9 @@ export const SECURITY_PRIVACY_PAGE: ClusterDocument = {
   slug: "security-privacy",
   path: "/security-privacy",
   eyebrow: "Trust",
-  title: "Security & privacy at FareShare",
+  title: "Security & privacy",
   description:
-    "How FareShare approaches privacy, receipt data, and payments on the marketing site and upcoming product — plus links to full legal policies.",
+    "How FareShare handles your data on this website and in the app.",
   keywords: [
     "FareShare privacy",
     "FareShare security",
@@ -14,42 +14,48 @@ export const SECURITY_PRIVACY_PAGE: ClusterDocument = {
     "bill splitting app privacy",
   ],
   definition:
-    "FareShare treats receipt and expense data as sensitive household information. This marketing site collects waitlist data under published policies; the live app will be the authoritative product experience at launch.",
-  updatedAt: "2026-07-19",
+    "Your receipts and balances are personal. FareShare gives you control over who can reach you and what happens to your data.",
+  updatedAt: "2026-12-23",
   sections: [
     {
       id: "stance",
-      title: "Our stance",
+      title: "On this website",
       paragraphs: [
-        "Shared money data is personal. FareShare is building for clarity in splits — not for turning household receipts into unexplained black boxes.",
-        "On this website, we collect waitlist-related information as described in our Privacy Policy. Optional demonstrations, if enabled, are scoped and disclosed separately.",
+        "This site collects your waitlist email as described in our Privacy Policy. The mobile app has its own account controls and privacy policy.",
       ],
     },
     {
       id: "receipts",
-      title: "Receipts & extracted data",
+      title: "Receipt scanning",
       paragraphs: [
-        "Scan and intelligence features can be incomplete or inaccurate. You are responsible for reviewing extracted items before sharing or paying. Marketing mockups may use sample data.",
+        "Before your first scan, the app asks for permission to process receipt photos with Google Document AI and DeepSeek outside Canada. Photos are processed to read items and prices and are not kept as a photo library.",
+        "Scans can be wrong, so review every item before you save it.",
+      ],
+    },
+    {
+      id: "app-controls",
+      title: "Controls in the app",
+      paragraphs: ["Find these under Account in the mobile app."],
+      bullets: [
+        "Choose who can assign you bills, find you in search, and see your name and photo",
+        "Secure Login with an authenticator app or text message",
+        "Sessions to see devices signed into your account",
+        "Privacy-safe analytics, off unless you turn it on",
+        "Privacy dashboard for consent history, processing counts, and retention",
+        "Download my data and Delete account",
       ],
     },
     {
       id: "payments",
-      title: "Payments",
+      title: "Settlement",
       paragraphs: [
-        "FareShare is not a bank, credit union, or money services business. In-app payments are processed by licensed payment providers. FareShare records payment-related status but does not guarantee that any user will receive funds.",
+        "FareShare is not a bank, credit union, or money services business and does not move money. You send an Interac e-Transfer from your bank, tap I've Paid, and the bill owner confirms. FareShare records that status and does not guarantee that anyone will receive funds.",
       ],
     },
     {
       id: "policies",
-      title: "Read the full policies",
-      paragraphs: [
-        "For binding terms, use the legal pages — not this summary. This page is a trust overview for humans and search engines.",
-      ],
-      bullets: [
-        "Privacy Policy — waitlist and website data practices",
-        "Terms of Service — rules for using this website",
-        "Disclaimers — scanning, pricing, and marketing limitations",
-      ],
+      title: "Full policies",
+      paragraphs: ["The Privacy Policy, Terms of Service, and Disclaimers linked below are the binding documents for this website."],
     },
   ],
   relatedLinks: [

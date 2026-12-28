@@ -17,11 +17,11 @@ export default async function WaitlistConfirmedPage({
   const already = state === "already";
 
   return (
-    <main className="min-h-screen bg-[#0a0a0b] px-6 py-16 text-white">
+    <main className="min-h-screen bg-canvas px-6 py-16 text-white">
       <div className="mx-auto max-w-xl">
         <BackToFareShare className="mb-10" />
 
-        <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">
+        <p className="app-label">
           Waitlist
         </p>
         <h1
@@ -30,12 +30,12 @@ export default async function WaitlistConfirmedPage({
         >
           {already ? "You're already confirmed" : "You're on the waitlist"}
         </h1>
-        <p className="mt-4 text-base leading-7 text-zinc-400">
+        <p className="mt-4 text-base leading-7 text-ink-soft">
           {already
             ? "This email address is already confirmed on the FareShare waitlist."
             : "Thanks for confirming your email. We'll send launch updates and early access news when we're ready."}
         </p>
-        <p className="mt-3 text-sm text-zinc-500">
+        <p className="mt-3 text-sm text-ink-muted">
           Waitlist signup does not create a FareShare account or purchase a plan.
         </p>
 

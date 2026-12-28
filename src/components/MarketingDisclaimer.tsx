@@ -14,7 +14,7 @@ export function MarketingDisclaimer({ children, className, id }: MarketingDiscla
     <p
       id={id}
       className={cn(
-        "text-xs leading-relaxed text-zinc-600 [&_a]:text-emerald-400/90 [&_a]:underline [&_a]:underline-offset-2 [&_a]:transition-colors hover:[&_a]:text-emerald-300",
+        "text-xs leading-relaxed text-ink-faint [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_a]:transition-colors hover:[&_a]:text-positive",
         className,
       )}
     >

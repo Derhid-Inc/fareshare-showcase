@@ -1,99 +1,86 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { GlowButton } from "./ui/GlowButton";
 import { FareShareLogo, FareShareWordmark } from "./FareShareLogo";
 import { COMING_SOON_COPY } from "@/lib/marketing-content";
 import { SafeLink } from "./ui/SafeLink";
-import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "How It Works", href: "/how-it-works" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Canada", href: "/canada" },
-  { label: "For Roommates", href: "/for/roommates" },
+  { label: "Security", href: "/security-privacy" },
   { label: "FAQ", href: "/faq" },
-  { label: "Launch", href: "/#launch" },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
-    <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-      className={cn(
-        "fixed left-0 right-0 top-10 z-50 transition-all duration-500",
-        scrolled
-          ? "glass-strong py-3 shadow-lg shadow-black/20"
-          : "bg-transparent py-5"
-      )}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 md:px-12">
-        <SafeLink href="/" className="group flex items-center gap-2.5">
-          <FareShareLogo size={36} className="transition-transform group-hover:scale-105" priority />
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-xl">
+      <nav aria-label="Main" className="site-shell flex h-16 items-center justify-between gap-4">
+        <SafeLink href="/" className="flex items-center gap-2.5" aria-label="FareShare home">
+          <FareShareLogo size={32} priority />
           <FareShareWordmark />
         </SafeLink>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <SafeLink
               key={link.href}
               href={link.href}
-              className="text-sm text-zinc-400 transition-colors hover:text-emerald-400"
+              className="whitespace-nowrap text-[15px] text-ink-muted transition-colors hover:text-ink"
             >
               {link.label}
             </SafeLink>
           ))}
-          <GlowButton href="/#cta" size="md">
-            {COMING_SOON_COPY.waitlistButton}
-          </GlowButton>
+          <GlowButton href="/#cta">{COMING_SOON_COPY.waitlistButton}</GlowButton>
         </div>
 
         <button
           type="button"
-          className="md:hidden text-zinc-300"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink-muted md:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="glass-strong border-t border-white/5 md:hidden"
-          >
-            <div className="flex flex-col gap-4 px-6 py-6">
-              {links.map((link) => (
-                <SafeLink
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-zinc-300 hover:text-emerald-400"
-                >
-                  {link.label}
-                </SafeLink>
-              ))}
-              <GlowButton href="/#cta">{COMING_SOON_COPY.waitlistButton}</GlowButton>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {mobileOpen ? (
+        <div id="mobile-menu" className="fade-in border-t border-line bg-canvas px-5 pb-5 pt-3 md:hidden">
+          <div className="app-card flex flex-col gap-1 p-2">
+            {links.map((link) => (
+              <SafeLink
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between rounded-2xl px-3 py-3 text-[15px] font-semibold text-ink hover:bg-accent-soft"
+              >
+                {link.label}
+                <ChevronRight size={16} className="text-ink-muted" aria-hidden="true" />
+              </SafeLink>
+            ))}
+          </div>
+          <div className="mt-3" onClick={() => setMobileOpen(false)}>
+            <GlowButton href="/#cta" size="lg" className="w-full">
+              {COMING_SOON_COPY.waitlistButton}
+            </GlowButton>
+          </div>
+        </div>
+      ) : null}
+    </header>
   );
 }

@@ -228,15 +228,16 @@ export async function unsubscribeWaitlistByToken(
 export function waitlistSignupMessage(result: WaitlistSignupResult): string {
   switch (result.kind) {
     case "rate_limited":
-      return "We recently sent a confirmation email. Check your inbox or try again in a few minutes.";
+      return "We recently sent you a confirmation link. Open that email, or wait a few minutes and try again.";
+    case "already_confirmed":
+      return "This email is already confirmed — no new verification link was sent. We'll reach out with launch updates when we're ready.";
     case "created":
     case "resent":
       if (result.emailed === false) {
         return "Signup saved, but confirmation email could not be sent. Use the confirmation link shown below (dev), or configure Resend/SMTP.";
       }
-      return "Check your email to confirm your spot on the waitlist.";
+      return "Open the confirmation link we just sent — that verifies it’s really you and locks in your waitlist spot.";
     default:
-      // Keep the response uniform to reduce email enumeration.
-      return "Check your email to confirm your spot on the waitlist.";
+      return "Open the confirmation link we just sent — that verifies it’s really you and locks in your waitlist spot.";
   }
 }

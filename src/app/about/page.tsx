@@ -1,10 +1,7 @@
+import { ContentSection } from "@/components/marketing/ContentBlocks";
 import { MarketingContentPage } from "@/components/marketing/MarketingContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  ABOUT_BOILERPLATE,
-  ABOUT_PRESS_BOILERPLATE,
-  ABOUT_SECTIONS,
-} from "@/lib/seo/about-content";
+import { ABOUT_BOILERPLATE, ABOUT_SECTIONS } from "@/lib/seo/about-content";
 import {
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
@@ -14,7 +11,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "About",
   description:
-    "FareShare is a Canadian-built bill-splitting app from Ontario — scan receipts, assign shares, settle household expenses. PIPEDA-minded privacy; works worldwide.",
+    "FareShare is a Canadian-built bill-splitting app from Ontario — scan receipts, assign shares, and settle household expenses with Interac. PIPEDA-minded privacy.",
   path: "/about",
   keywords: [
     "FareShare",
@@ -40,7 +37,7 @@ export default function AboutPage() {
       />
       <MarketingContentPage
         eyebrow="About"
-        title="Built in Canada for shared costs that deserve clarity"
+        title="Shared costs, made calm."
         description={ABOUT_BOILERPLATE}
         relatedLinks={[
           { href: "/canada", label: "FareShare for Canada" },
@@ -52,30 +49,9 @@ export default function AboutPage() {
           { href: "/faq", label: "FAQ" },
         ]}
       >
-        <blockquote className="rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.04] p-6 text-sm leading-relaxed text-zinc-300 md:text-base">
-          {ABOUT_PRESS_BOILERPLATE}
-        </blockquote>
-
-        <div className="mt-10 space-y-10">
+        <div className="space-y-9">
           {ABOUT_SECTIONS.map((section) => (
-            <section key={section.id} id={section.id}>
-              <h2
-                className="text-xl font-semibold text-zinc-100"
-                style={{ fontFamily: "var(--font-syne)" }}
-              >
-                {section.title}
-              </h2>
-              <div className="mt-4 space-y-3">
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-sm leading-relaxed text-zinc-400 md:text-base"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </section>
+            <ContentSection key={section.id} {...section} />
           ))}
         </div>
       </MarketingContentPage>

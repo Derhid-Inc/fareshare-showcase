@@ -56,11 +56,11 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0a0b] px-6 py-16 text-white">
+    <main className="min-h-screen bg-canvas px-6 py-16 text-white">
       <div className="mx-auto max-w-xl">
         <BackToFareShare className="mb-10" />
 
-        <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">
+        <p className="app-label">
           Waitlist
         </p>
         <h1
@@ -70,7 +70,7 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
           Confirm your email
         </h1>
 
-        <p className="mt-4 text-base leading-7 text-zinc-400">
+        <p className="mt-4 text-base leading-7 text-ink-soft">
           Click confirm to finish joining the FareShare waitlist. We will send
           launch updates and early access news after confirmation.
         </p>
@@ -95,7 +95,7 @@ export default function WaitlistConfirmClient({ token }: { token: string }) {
         <div className="mt-6">
           <a
             href="/#cta"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
+            className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-zinc-300 transition-colors hover:border-emerald-400/30 hover:text-white"
           >
             Join again
           </a>

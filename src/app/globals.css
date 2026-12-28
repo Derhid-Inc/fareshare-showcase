@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
+/* Tokens mirror the FareShare mobile app's dark theme. */
 :root {
   --bg-matte: #0a0a0b;
-  --bg-elevated: #111113;
-  --bg-card: #161618;
+  --bg-elevated: #121214;
+  --bg-card: #1a1a1d;
   --emerald: #10b981;
   --emerald-glow: #34d399;
   --emerald-dim: #059669;
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --glass: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --scan-line: #34d399;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(212, 212, 216, 0.12);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -24,12 +25,34 @@
   --color-emerald-glow: var(--emerald-glow);
 }
 
+@theme {
+  --color-canvas: #0a0a0b;
+  --color-surface: #121214;
+  --color-card: #1a1a1d;
+  --color-line: rgba(212, 212, 216, 0.08);
+  --color-line-strong: rgba(212, 212, 216, 0.12);
+  --color-ink: #f4f4f5;
+  --color-ink-soft: rgba(244, 244, 245, 0.7);
+  --color-ink-muted: #a1a1aa;
+  --color-ink-faint: #71717a;
+  --color-accent: #10b981;
+  --color-accent-soft: rgba(16, 185, 129, 0.1);
+  --color-accent-line: rgba(16, 185, 129, 0.2);
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+  --color-pending: #fbbf24;
+  --color-pending-soft: rgba(251, 191, 36, 0.14);
+  --color-pending-line: rgba(251, 191, 36, 0.34);
+  --color-unpaid: #f97316;
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -44,7 +67,11 @@ body {
   color: #fff;
 }
 
-/* Scrollbar */
+:focus-visible {
+  outline: 2px solid var(--emerald-glow);
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -60,17 +87,6 @@ body {
   background: rgba(16, 185, 129, 0.5);
 }
 
-/* Glow utilities */
-.glow-emerald {
-  box-shadow:
-    0 0 20px rgba(16, 185, 129, 0.35),
-    0 0 60px rgba(16, 185, 129, 0.15);
-}
-
-.glow-emerald-text {
-  text-shadow: 0 0 40px rgba(52, 211, 153, 0.5);
-}
-
 .glass {
   background: var(--glass);
   backdrop-filter: blur(20px);
@@ -78,36 +94,49 @@ body {
   border: 1px solid var(--glass-border);
 }
 
-.glass-strong {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
 }
 
-/* Scan line animation */
-@keyframes scan-sweep {
-  0% {
-    top: 0%;
-    opacity: 0;
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
-  5% {
-    opacity: 1;
+
+  .app-card {
+    @apply rounded-[20px] border border-line bg-card;
   }
-  95% {
-    opacity: 1;
+
+  .app-label {
+    @apply text-xs font-medium uppercase tracking-[0.12em] text-ink-soft;
   }
-  100% {
-    top: 100%;
-    opacity: 0;
+
+  .app-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-xs font-medium text-accent;
+  }
+
+  .app-primary {
+    background-image: linear-gradient(90deg, #10b981, #34d399);
+    border: 1px solid #059669;
+    color: #0a0a0b;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-[-0.02em] text-ink md:text-4xl;
   }
 }
 
-.scan-line {
-  animation: scan-sweep 3s ease-in-out infinite;
+/* Soft emerald atmosphere from the app's Home screen. */
+.atmosphere {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 70%);
+  animation: atmosphere-breathe 4.4s ease-in-out infinite;
 }
 
-@keyframes pulse-glow {
+@keyframes atmosphere-breathe {
   0%,
   100% {
     opacity: 0.6;
@@ -115,106 +144,52 @@ body {
   }
   50% {
     opacity: 1;
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 }
 
-.pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+.reveal {
+  animation: reveal 420ms cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(1deg);
-  }
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes orbit {
+@keyframes reveal {
   from {
-    transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg);
+    opacity: 0;
+    transform: translateY(12px);
   }
   to {
-    transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg);
+    opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 0.7;
-  }
+.fade-in {
+  animation: fade-in 180ms ease-out both;
 }
 
-.breathe-bg {
-  animation: breathe 8s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
-  100% {
-    background-position: 200% center;
+  to {
+    opacity: 1;
   }
 }
 
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(52, 211, 153, 0.15) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-@keyframes neon-pulse {
-  0%,
-  100% {
-    stroke-opacity: 0.6;
-    filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.4));
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    stroke-opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.8));
+  .atmosphere,
+  .reveal,
+  .fade-in {
+    animation: none;
   }
-}
-
-.section-padding {
-  @apply px-6 py-24 md:px-12 md:py-32 lg:px-20 lg:py-40;
-}
-
-.font-display {
-  font-family: var(--font-syne), system-ui, sans-serif;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #f4f4f5 0%, #34d399 50%, #10b981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.noise-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
 }

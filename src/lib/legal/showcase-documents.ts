@@ -16,8 +16,8 @@ export type ShowcaseLegalDocument = {
   sections: ShowcaseLegalSection[];
 };
 
-export const SHOWCASE_LEGAL_LAST_UPDATED = "July 2, 2026";
-export const SHOWCASE_LEGAL_VERSION = "2026-07-showcase-v1";
+export const SHOWCASE_LEGAL_LAST_UPDATED = "December 23, 2026";
+export const SHOWCASE_LEGAL_VERSION = "2026-12-showcase-v2";
 
 export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocument> = {
   terms: {
@@ -58,7 +58,7 @@ export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocu
         body: [
           "Submitting your email to the waitlist does not create a FareShare account, reserve a specific price, guarantee launch access, or constitute a purchase.",
           "Launch timing, perks, pricing, plan features, and availability may change before release. We will communicate material changes through the Website, email, or other reasonable channels.",
-          "We may contact waitlist subscribers about launch updates, beta invitations, and product announcements in accordance with our Privacy Policy and Canada's Anti-Spam Legislation (CASL).",
+          "We may contact waitlist subscribers about launch updates and product announcements in accordance with our Privacy Policy and Canada's Anti-Spam Legislation (CASL).",
           "We may decline, remove, or limit waitlist entries that appear fraudulent, abusive, duplicated, or submitted with disposable or invalid contact information.",
         ],
       },
@@ -104,7 +104,7 @@ export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocu
           'THE WEBSITE AND ALL MARKETING MATERIALS ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITH ALL FAULTS.',
           "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DERHID DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND ACCURACY.",
           "WITHOUT LIMITING THE FOREGOING, WE DO NOT WARRANT THAT: (A) WEBSITE DEMOS OR PREVIEWS WILL BE ACCURATE OR COMPLETE; (B) PRICING OR LAUNCH INFORMATION WILL REMAIN UNCHANGED; (C) THE WEBSITE WILL BE UNINTERRUPTED OR ERROR-FREE; OR (D) WAITLIST SIGNUP WILL RESULT IN PRODUCT ACCESS.",
-          "FareShare is not a bank, money services business, financial adviser, tax adviser, escrow agent, or insurance provider. Nothing on the Website is professional, tax, legal, or financial advice.",
+          "FareShare is not a bank, money services business, financial adviser, tax adviser, escrow agent, or insurance provider. FareShare does not move money. Settlement in the app uses Interac e-Transfer instructions; users send transfers from their own bank. Nothing on the Website is professional, tax, legal, or financial advice.",
         ],
       },
       {
@@ -154,7 +154,7 @@ export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocu
     summary:
       "How Derhid Inc. handles personal information collected through the FareShare marketing website, waitlist, and optional demonstrations at https://fareshare.app.",
     scopeNote:
-      "This Policy covers the FareShare showcase website only. The FareShare mobile app has a separate Privacy Policy governing account, receipt, household, and payment data.",
+      "This Policy covers the FareShare showcase website only. The FareShare mobile app has a separate Privacy Policy governing account, receipt, household, and settlement data.",
     sections: [
       {
         title: "1. Introduction",
@@ -187,7 +187,7 @@ export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocu
         title: "4. Information We Do Not Collect on the Website",
         body: [
           "The Website is not designed to collect FareShare app account credentials, stored receipt image libraries, Social Insurance Numbers (SIN), government ID numbers, biometrics, precise GPS tracking, raw banking credentials, or payment card numbers.",
-          "Waitlist signup does not create a FareShare app account. Unless you later download the app and register separately, we do not collect app profile, household, or in-app payment data through the Website.",
+          "Waitlist signup does not create a FareShare app account. Unless you later download the app and register separately, we do not collect app profile, household, or settlement data through the Website.",
         ],
       },
       {
@@ -273,7 +273,7 @@ export const showcaseLegalDocuments: Record<ShowcaseLegalSlug, ShowcaseLegalDocu
       {
         title: "14. Mobile App Privacy",
         body: [
-          "If you download and use the FareShare mobile application, your app account data, receipts, households, subscriptions, and payments are governed by the in-app Privacy Policy, not this Website Policy.",
+          "If you download and use the FareShare mobile application, your app account data, receipts, households, subscriptions, and settlement records are governed by the in-app Privacy Policy, not this Website Policy.",
           "This Website Policy should be read together with our Website Terms of Service and marketing Disclaimers.",
         ],
       },

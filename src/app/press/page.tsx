@@ -49,35 +49,35 @@ export default function PressPage() {
           { href: "/security-privacy", label: "Security & privacy" },
         ]}
       >
-        <p className="text-sm text-zinc-500">Last updated {PRESS_UPDATED_AT}</p>
+        <p className="text-sm text-ink-muted">Last updated {PRESS_UPDATED_AT}</p>
 
         <section className="mt-8">
           <h2
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Boilerplate
           </h2>
-          <blockquote className="mt-4 rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.04] p-6 text-sm leading-relaxed text-zinc-300 md:text-base">
+          <blockquote className="mt-4 rounded-[20px] border border-accent-line bg-accent-soft p-6 text-sm leading-relaxed text-zinc-300 md:text-base">
             {PRESS_BOILERPLATE}
           </blockquote>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-500">{PRESS_SHORT_BOILERPLATE}</p>
+          <p className="mt-4 text-sm leading-relaxed text-ink-muted">{PRESS_SHORT_BOILERPLATE}</p>
         </section>
 
         <section className="mt-12">
           <h2
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Fact sheet
           </h2>
-          <dl className="mt-4 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <dl className="mt-4 space-y-3 app-card p-6">
             {PRESS_FACT_SHEET.map((row) => (
               <div
                 key={row.label}
                 className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4"
               >
-                <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+                <dt className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
                   {row.label}
                 </dt>
                 <dd className="text-sm text-zinc-300">{row.value}</dd>
@@ -88,7 +88,7 @@ export default function PressPage() {
 
         <section className="mt-12">
           <h2
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Assets
@@ -98,7 +98,7 @@ export default function PressPage() {
               <li key={asset.href}>
                 <SafeLink
                   href={asset.href}
-                  className="text-sm text-emerald-400/90 hover:text-emerald-300"
+                  className="text-sm text-accent hover:text-positive"
                 >
                   {asset.label}
                 </SafeLink>
@@ -109,12 +109,12 @@ export default function PressPage() {
 
         <section className="mt-12">
           <h2
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Citation & outreach checklist
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             Off-site mentions move GEO more than meta tags. Use this list when you are ready to
             announce or pitch.
           </p>
@@ -122,9 +122,9 @@ export default function PressPage() {
             {CITATION_OUTREACH_CHECKLIST.map((item) => (
               <li
                 key={item}
-                className="flex gap-3 text-sm leading-relaxed text-zinc-500"
+                className="flex gap-3 text-sm leading-relaxed text-ink-muted"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500/80" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 <span>{item}</span>
               </li>
             ))}
@@ -133,16 +133,16 @@ export default function PressPage() {
 
         <section className="mt-12">
           <h2
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-syne)" }}
           >
             Monthly GEO monitor prompts
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             Paste these into ChatGPT, Perplexity, and Gemini monthly. If answers are wrong, update
             the matching page and `/llms.txt`, then resubmit those URLs.
           </p>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-zinc-500">
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-ink-muted">
             {GEO_MONITOR_PROMPTS.map((prompt) => (
               <li key={prompt}>{prompt}</li>
             ))}

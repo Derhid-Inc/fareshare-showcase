@@ -1,7 +1,7 @@
 import { SafeLink } from "./ui/SafeLink";
 import { FareShareLogo, FareShareWordmark } from "./FareShareLogo";
 import { SUPPORT_EMAIL } from "@/lib/account/constants";
-import { DISCLAIMERS_LAST_UPDATED, FOOTER_DISCLAIMER_BLOCKS } from "@/lib/disclaimers";
+import { DISCLAIMERS_LAST_UPDATED, HOMEPAGE_FOOTER_DISCLAIMER } from "@/lib/disclaimers";
 
 const PRODUCT_LINKS = [
   { href: "/how-it-works", label: "How It Works" },
@@ -10,7 +10,7 @@ const PRODUCT_LINKS = [
   { href: "/faq", label: "FAQ" },
   { href: "/security-privacy", label: "Security & Privacy" },
   { href: "/press", label: "Press Kit" },
-  { href: "/#launch", label: "Launch" },
+  { href: "/#cta", label: "Waitlist" },
 ] as const;
 
 const EXPLORE_LINKS = [
@@ -46,14 +46,11 @@ function FooterLinkColumn({
 }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{title}</p>
-      <ul className="mt-4 space-y-2.5">
+      <p className="text-xs font-bold uppercase tracking-[0.05em] text-ink-soft">{title}</p>
+      <ul className="mt-3 space-y-2">
         {links.map((link) => (
           <li key={link.href}>
-            <SafeLink
-              href={link.href}
-              className="text-sm text-zinc-500 transition-colors hover:text-emerald-400"
-            >
+            <SafeLink href={link.href} className="text-sm text-ink-muted transition-colors hover:text-ink">
               {link.label}
             </SafeLink>
           </li>
@@ -65,21 +62,16 @@ function FooterLinkColumn({
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[#080809] px-6 py-12 md:px-12">
-      <div className="mx-auto max-w-7xl">
+    <footer className="border-t border-line bg-canvas py-12">
+      <div className="site-shell">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-          <div className="max-w-sm">
-            <SafeLink href="/" className="flex items-center gap-2.5">
-              <FareShareLogo size={32} />
+          <div className="max-w-xs">
+            <SafeLink href="/" className="flex items-center gap-2.5" aria-label="FareShare home">
+              <FareShareLogo size={28} />
               <FareShareWordmark className="text-lg" />
             </SafeLink>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-500">
-              Made in Canada 🇨🇦 · Built in Ontario · Designed for Canadian households —
-              FareShare works worldwide with all currencies.
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-600">
-              Supports Canadian tax formats (HST, GST, PST). Privacy compliant under PIPEDA.
-              Canadian CDN prioritization for audiences we build for most.
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Made in Canada. Built in Ontario.
             </p>
           </div>
 
@@ -91,26 +83,15 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 text-xs text-zinc-600">
-          &copy; {new Date().getFullYear()} FareShare. All rights reserved. Made in Canada.
-        </p>
-
-        <div className="mt-10 border-t border-white/5 pt-8">
-          <p className="text-center text-[11px] uppercase tracking-widest text-zinc-600">
-            Important disclaimers · Updated {DISCLAIMERS_LAST_UPDATED}
-          </p>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {FOOTER_DISCLAIMER_BLOCKS.map((block) => (
-              <div key={block.title}>
-                <h3 className="text-xs font-semibold text-zinc-400">{block.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600">{block.body}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 text-center text-xs text-zinc-600">
-            <SafeLink href="/disclaimers" className="text-emerald-400/80 hover:text-emerald-300">
+        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-xs leading-relaxed text-ink-faint">
+          <p>
+            {HOMEPAGE_FOOTER_DISCLAIMER}{" "}
+            <SafeLink href="/disclaimers" className="text-accent hover:text-positive">
               Read full disclaimers
             </SafeLink>
+          </p>
+          <p>
+            &copy; {new Date().getFullYear()} FareShare. All rights reserved. Disclaimers updated {DISCLAIMERS_LAST_UPDATED}.
           </p>
         </div>
       </div>

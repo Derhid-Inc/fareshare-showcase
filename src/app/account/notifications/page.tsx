@@ -20,7 +20,7 @@ export default function AccountNotificationsPage() {
 
   return (
     <AccountShell title={title}>
-      <AccountPlaceholder message="Notification preferences are not available yet. This route is scaffolded for a future release." />
+      <AccountPlaceholder message="Notification settings live in the FareShare mobile app. This website is for marketing and waitlist signup." />
     </AccountShell>
   );
 }

@@ -17,30 +17,30 @@ export type PublicRoute = {
 };
 
 const CORE_ROUTES: readonly PublicRoute[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1, updatedAt: "2026-08-03" },
+  { path: "/", changeFrequency: "weekly", priority: 1, updatedAt: "2026-12-23" },
   {
     path: "/how-it-works",
     changeFrequency: "monthly",
     priority: 0.9,
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
   },
-  { path: "/canada", changeFrequency: "monthly", priority: 0.9, updatedAt: "2026-08-03" },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-08-03" },
-  { path: "/faq", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-07-19" },
+  { path: "/canada", changeFrequency: "monthly", priority: 0.9, updatedAt: "2026-12-23" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-12-23" },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.8, updatedAt: "2026-12-23" },
   {
     path: "/security-privacy",
     changeFrequency: "monthly",
     priority: 0.7,
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
   },
-  { path: "/press", changeFrequency: "monthly", priority: 0.6, updatedAt: "2026-07-19" },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.4, updatedAt: "2026-06-27" },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.4, updatedAt: "2026-06-27" },
+  { path: "/press", changeFrequency: "monthly", priority: 0.6, updatedAt: "2026-12-23" },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.4, updatedAt: "2026-12-23" },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.4, updatedAt: "2026-12-23" },
   {
     path: "/disclaimers",
     changeFrequency: "yearly",
     priority: 0.4,
-    updatedAt: "2026-06-27",
+    updatedAt: "2026-12-23",
   },
 ] as const;
 

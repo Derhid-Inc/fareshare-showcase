@@ -2,7 +2,7 @@ import { ABOUT_PRESS_BOILERPLATE } from "@/lib/seo/about-content";
 import { BRAND_DEFINITION, BRAND_TAGLINE, SITE_NAME } from "@/lib/seo/site";
 import { SUPPORT_EMAIL } from "@/lib/account/constants";
 
-export const PRESS_UPDATED_AT = "2026-07-19";
+export const PRESS_UPDATED_AT = "2026-12-23";
 
 export const PRESS_BOILERPLATE = ABOUT_PRESS_BOILERPLATE;
 
@@ -13,7 +13,7 @@ export const PRESS_FACT_SHEET = [
   { label: "Category", value: "Bill splitting / receipt scanning / household expense sharing" },
   { label: "Company", value: "Derhid Inc." },
   { label: "Status", value: "Pre-launch (marketing site + waitlist)" },
-  { label: "Core flow", value: "Scan → review → assign → settle" },
+  { label: "Core flow", value: "Scan → review → save → assign → settle with Interac" },
   { label: "Website", value: "https://fareshare.app" },
   { label: "Press / support", value: SUPPORT_EMAIL },
 ] as const;

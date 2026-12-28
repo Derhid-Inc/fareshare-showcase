@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import { GlowButton } from "./ui/GlowButton";
 import { MarketingDisclaimer } from "./MarketingDisclaimer";
 import { SafeInput } from "./ui/SafeInput";
@@ -13,14 +12,21 @@ import {
   type TurnstileWidgetHandle,
 } from "@/components/TurnstileWidget";
 import { useCsrfToken } from "@/components/CsrfProvider";
-import { SITE_DISCLAIMERS } from "@/lib/disclaimers";
 import { COMING_SOON_COPY } from "@/lib/marketing-content";
 import { CSRF_HEADER_NAME } from "@/lib/csrf/constants";
+
+type WaitlistSuccess = {
+  badge: string;
+  title: string;
+  body: string;
+  submittedEmail: string;
+  showSpamHint: boolean;
+};
 
 export function CTASection() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [success, setSuccess] = useState<WaitlistSuccess | null>(null);
   const [devConfirmUrl, setDevConfirmUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -29,6 +35,42 @@ export function CTASection() {
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   const turnstileRequired = isTurnstileEnabled();
   const { token, loading: csrfLoading, error: csrfError, refreshToken } = useCsrfToken();
+
+  function showWaitlistSuccess(
+    kind: string | undefined,
+    message: string,
+    submittedEmail: string,
+  ) {
+    if (kind === "already_confirmed") {
+      setSuccess({
+        badge: COMING_SOON_COPY.waitlistAlreadyConfirmedBadge,
+        title: COMING_SOON_COPY.waitlistAlreadyConfirmedTitle,
+        body: message || COMING_SOON_COPY.waitlistAlreadyConfirmedBody,
+        submittedEmail,
+        showSpamHint: false,
+      });
+      return;
+    }
+
+    if (kind === "rate_limited" || /recently sent/i.test(message)) {
+      setSuccess({
+        badge: COMING_SOON_COPY.waitlistSuccessBadge,
+        title: COMING_SOON_COPY.waitlistSuccessRateLimitedTitle,
+        body: message || COMING_SOON_COPY.waitlistSuccessRateLimited,
+        submittedEmail,
+        showSpamHint: true,
+      });
+      return;
+    }
+
+    setSuccess({
+      badge: COMING_SOON_COPY.waitlistSuccessBadge,
+      title: COMING_SOON_COPY.waitlistSuccessTitle,
+      body: message || COMING_SOON_COPY.waitlistSuccessBody,
+      submittedEmail,
+      showSpamHint: true,
+    });
+  }
 
   useEffect(() => {
     formStartedAtRef.current = Date.now();
@@ -56,11 +98,22 @@ export function CTASection() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setSuccess("");
+    setSuccess(null);
     setDevConfirmUrl("");
     markFormActive();
 
+    const submittedEmail = email.trim();
+
+    // Bots (and rare autofill into the honeypot) should not look like a dead form.
+    // Mirror the API: acknowledge without creating a waitlist row.
     if (honeypot.trim()) {
+      showWaitlistSuccess(
+        "created",
+        COMING_SOON_COPY.waitlistSuccessBody,
+        submittedEmail,
+      );
+      setEmail("");
+      clearTurnstile();
       return;
     }
 
@@ -93,7 +146,7 @@ export function CTASection() {
             [CSRF_HEADER_NAME]: csrfValue,
           },
           body: JSON.stringify({
-            email,
+            email: submittedEmail,
             company: honeypot,
             formStartedAt: formStartedAtRef.current,
             turnstileToken,
@@ -111,6 +164,7 @@ export function CTASection() {
 
       const payload = (await response.json()) as {
         error?: string;
+        kind?: string;
         message?: string;
         devConfirmUrl?: string;
       };
@@ -121,7 +175,11 @@ export function CTASection() {
         return;
       }
 
-      setSuccess(payload.message ?? "Check your email to confirm your spot on the waitlist.");
+      showWaitlistSuccess(
+        payload.kind,
+        payload.message ?? COMING_SOON_COPY.waitlistSuccessBody,
+        submittedEmail,
+      );
       if (payload.devConfirmUrl) {
         setDevConfirmUrl(payload.devConfirmUrl);
       } else {
@@ -139,140 +197,102 @@ export function CTASection() {
   }
 
   return (
-    <section id="cta" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#0a0a0b]" />
+    <section id="cta" className="relative overflow-hidden border-t border-line py-16 md:py-24">
+      <div className="atmosphere left-1/2 top-0 -ml-[320px] h-[640px] w-[640px]" />
+      <div className="site-shell relative flex flex-col items-center">
+        <p className="font-display text-2xl font-bold tracking-[-0.02em] text-accent">FareShare</p>
+        <p className="mt-2 text-center text-[15px] text-ink-soft">{COMING_SOON_COPY.ctaSubtitle}</p>
 
-      <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/8 blur-[120px]" />
-      <div className="noise-overlay absolute inset-0" />
-
-      <div className="relative z-10 mx-auto max-w-3xl text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-            className="mb-6 inline-flex"
-          >
-            <Sparkles className="h-8 w-8 text-emerald-400" />
-          </motion.div>
-
-          <span className="mb-4 inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-emerald-400">
-            {COMING_SOON_COPY.badge}
-          </span>
-
-          <h2
-            className="font-display text-4xl font-bold md:text-6xl glow-emerald-text"
-            style={{ fontFamily: "var(--font-syne)" }}
-          >
-            Be first when we{" "}
-            <span className="gradient-text">launch</span>
-          </h2>
-
-          <p className="mt-6 text-lg text-zinc-400">
-            {COMING_SOON_COPY.ctaSubtitle}
-          </p>
-
-          <form
-            onSubmit={handleSubmit}
-            className="relative mx-auto mt-10 flex w-full max-w-sm flex-col gap-3"
-            noValidate
-          >
-            <div className="flex flex-col gap-3">
-              <SafeInput
-                id="beta-email"
-                name="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                required
-                maxInputLength={254}
-                value={email}
-                onValueChange={setEmail}
-                onFocus={markFormActive}
-                placeholder="you@example.com"
-                disabled={submitting || csrfLoading}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? "beta-email-error" : undefined}
-                className="w-full rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/50 focus:outline-none focus:ring-2 focus:ring-emerald-400/20 disabled:opacity-60"
-              />
-              {turnstileRequired ? (
-                <TurnstileWidget
-                  ref={turnstileRef}
-                  onToken={setTurnstileToken}
-                  onExpire={clearTurnstile}
-                  onError={clearTurnstile}
-                />
+        <div className="app-card mt-8 w-full max-w-md p-5 sm:p-6">
+          {success ? (
+            <div role="status" aria-live="polite" className="fade-in text-center">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-accent-line bg-accent-soft text-accent">
+                <MailCheck size={22} aria-hidden="true" />
+              </span>
+              <p className="app-label mt-4">{success.badge}</p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-ink">{success.title}</h2>
+              {success.submittedEmail ? (
+                <p className="mt-3 break-words text-[15px] text-ink-soft">
+                  {success.showSpamHint ? "We sent a link to " : "Signed up as "}
+                  <span className="font-medium text-ink">{success.submittedEmail}</span>
+                </p>
               ) : null}
-              <div className="w-full [&>button]:block [&>button]:w-full">
-                <GlowButton
-                  type="submit"
-                  size="lg"
-                  className="w-full justify-center"
-                  disabled={!canSubmit}
-                >
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{success.body}</p>
+              {success.showSpamHint ? (
+                <p className="mt-4 text-xs leading-relaxed text-ink-muted">{COMING_SOON_COPY.waitlistSuccessSpamHint}</p>
+              ) : null}
+              {devConfirmUrl ? (
+                <p className="mt-4 rounded-2xl border border-pending-line bg-pending-soft p-3 text-left text-xs leading-relaxed text-amber-200/90">
+                  Local email delivery failed (Outlook SMTP AUTH is often disabled). Confirm here:{" "}
+                  <SafeLink href={devConfirmUrl} className="break-all text-positive underline underline-offset-2">
+                    {devConfirmUrl}
+                  </SafeLink>
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <h2 className="font-display text-xl font-bold text-ink">Join the waitlist</h2>
+              <form onSubmit={handleSubmit} className="relative mt-5 flex flex-col gap-3" noValidate>
+                <label htmlFor="beta-email" className="app-label text-ink-faint">
+                  Email
+                </label>
+                <SafeInput
+                  id="beta-email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  required
+                  maxInputLength={254}
+                  value={email}
+                  onValueChange={setEmail}
+                  onFocus={markFormActive}
+                  placeholder="you@example.com"
+                  disabled={submitting || csrfLoading}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? "beta-email-error" : "beta-confirm-hint"}
+                  className="-mt-1 min-h-12 w-full rounded-[20px] border border-line-strong bg-canvas px-4 text-base text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none disabled:opacity-60"
+                />
+                {error ? (
+                  <p id="beta-email-error" className="text-sm text-negative" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+                {turnstileRequired ? (
+                  <TurnstileWidget ref={turnstileRef} onToken={setTurnstileToken} onExpire={clearTurnstile} onError={clearTurnstile} />
+                ) : null}
+                <GlowButton type="submit" size="lg" className="w-full" disabled={!canSubmit}>
                   {submitting ? "Submitting..." : COMING_SOON_COPY.waitlistButton}
                 </GlowButton>
-              </div>
-            </div>
+                <p id="beta-confirm-hint" className="text-xs leading-relaxed text-ink-muted">
+                  {COMING_SOON_COPY.waitlistConfirmHint}
+                </p>
 
-            <SafeInput
-              tabIndex={-1}
-              autoComplete="off"
-              name="company"
-              value={honeypot}
-              onValueChange={setHoneypot}
-              aria-hidden="true"
-              className="pointer-events-none absolute h-0 w-0 opacity-0"
-            />
+                <SafeInput
+                  tabIndex={-1}
+                  autoComplete="new-password"
+                  name="fs_hp_url"
+                  value={honeypot}
+                  onValueChange={setHoneypot}
+                  aria-hidden="true"
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-bwignore="true"
+                  data-form-type="other"
+                  className="pointer-events-none absolute h-0 w-0 opacity-0"
+                />
 
-            {error ? (
-              <p id="beta-email-error" className="text-sm text-red-400" role="alert">
-                {error}
-              </p>
-            ) : null}
-
-            {success ? (
-              <p className="text-sm text-emerald-400" role="status">
-                {success}
-              </p>
-            ) : null}
-
-            {devConfirmUrl ? (
-              <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200/90">
-                Local email delivery failed (Outlook SMTP AUTH is often disabled). Confirm here:{" "}
-                <SafeLink
-                  href={devConfirmUrl}
-                  className="break-all text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
-                >
-                  {devConfirmUrl}
-                </SafeLink>
-              </p>
-            ) : null}
-
-            <MarketingDisclaimer id="beta-disclaimer" className="mt-4 text-left">
-              {SITE_DISCLAIMERS.beta}{" "}
-              <SafeLink href="/terms">Terms of Service</SafeLink>
-              {" · "}
-              <SafeLink href="/privacy">Privacy Policy</SafeLink>
-              {" · "}
-              <SafeLink href="/disclaimers">Disclaimers</SafeLink>
-            </MarketingDisclaimer>
-          </form>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="mt-12 text-sm text-zinc-600"
-          >
-            FareShare — because life is better when costs are clear.
-          </motion.p>
-        </motion.div>
+                <MarketingDisclaimer id="beta-disclaimer" className="border-t border-line pt-3">
+                  Waitlist signup does not create an account or purchase a plan.{" "}
+                  <SafeLink href="/terms">Terms</SafeLink>
+                  {" · "}
+                  <SafeLink href="/privacy">Privacy</SafeLink>
+                </MarketingDisclaimer>
+              </form>
+            </>
+          )}
+        </div>
       </div>
     </section>
   );

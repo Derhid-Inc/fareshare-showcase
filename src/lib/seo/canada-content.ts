@@ -2,68 +2,47 @@
 
 export const CANADA_PAGE = {
   eyebrow: "Canada",
-  title: "Built in Canada. Ready for every shared bill.",
+  title: "Built in Canada for shared bills.",
   description:
-    "FareShare is designed first for Canadian households — with tax-aware receipt logic, PIPEDA-minded privacy, and city-agnostic tools for roommates, couples, and friends — while still working worldwide with any currency.",
+    "FareShare is made in Ontario. Totals are in CAD, and you settle with Interac e-Transfer from your own bank.",
 } as const;
 
 export const CANADA_IDENTITY_SIGNALS = [
-  "Made in Canada 🇨🇦",
+  "Made in Canada",
   "Built in Ontario",
-  "Designed for Canadian households",
-  "Supports Canadian tax formats (HST, GST, PST)",
-  "Privacy compliant under PIPEDA",
-] as const;
-
-export const CANADA_GLOBAL_SIGNALS = [
-  "FareShare works worldwide",
-  "Supports all currencies",
-  "Universal receipt formats",
+  "CAD totals",
+  "Interac e-Transfer",
+  "PIPEDA-aligned privacy",
 ] as const;
 
 export const CANADA_SECTIONS = [
   {
     id: "tax",
-    title: "Canadian tax logic on every receipt",
+    title: "Review tax on each item",
     paragraphs: [
-      "Canadian receipts often separate HST, GST, and PST from the line items you actually ordered. FareShare is built to recognize those tax lines as tax — not as mystery products — so roommates only split what they ate, drank, or bought.",
-      "Whether a grocery run shows a single HST total or a restaurant bill stacks GST and PST, the goal is the same: clear line items, clear tax treatment, and shares that match the bill in front of you.",
-      "Example (fictional): a typical Canadian grocery receipt might list milk, bread, and produce, then an HST line, then a CAD total. FareShare treats that structure as familiar — without copying any real store layout.",
-    ],
-  },
-  {
-    id: "households",
-    title: "Household use cases across Canada",
-    paragraphs: [
-      "A Toronto roommate scenario might look like this: four people share a weekly grocery run, one person pays at checkout, and everyone assigns their milk, snacks, and personal items before settling up. No spreadsheet. No group-chat calculator.",
-      "The same flow fits couples in Vancouver splitting household staples, friends in Montreal dividing a dinner bill, or a shared flat in Calgary catching up on utilities and delivery orders. City names here are context only — the product is not tied to any retailer or neighbourhood.",
-      "FareShare keeps ongoing household context: who paid, who owes what, and which items still need a review — designed for Canadian shared living without assuming one province’s habits fit every home.",
-    ],
-  },
-  {
-    id: "privacy",
-    title: "Privacy compliance under PIPEDA",
-    paragraphs: [
-      "FareShare takes a Canadian privacy-first posture. Personal information collected on this website — such as a waitlist email — is handled with PIPEDA principles in mind: collect only what is needed, explain the purpose, and give people a clear path to ask questions or request deletion.",
-      "Receipt demos, when available, are meant to show results — not to build a permanent photo library of your shopping. The mobile app will ship with its own privacy controls for accounts, households, and payments.",
-      "We do not sell waitlist contacts to advertisers. Legal documents on this site describe Ontario and Canadian governing law in more detail.",
-    ],
-  },
-  {
-    id: "cities",
-    title: "From coast to coast — and beyond",
-    paragraphs: [
-      "Whether you share costs in Toronto, Vancouver, Montreal, Calgary, Ottawa, Halifax, or a smaller community, FareShare is meant to feel local in tax awareness and global in reach.",
-      "Canadian CDN prioritization means we aim to serve Canadian visitors through nearby edge locations first, so the showcase site stays responsive for the audiences we build for most — without locking anyone else out.",
-      "Outside Canada, FareShare still works: any currency, everyday receipt shapes from many countries, and the same scan → review → assign → settle flow. Canadian-first does not mean Canada-only.",
+      "On Review receipt, each item shows whether tax is included. You can apply or remove tax and compare the selected total with the receipt before you save.",
     ],
   },
   {
     id: "global",
-    title: "Worldwide by design",
+    title: "Settle with Interac",
     paragraphs: [
-      "FareShare works worldwide. Shared trips, international roommates, and overseas dinners still need itemized clarity — so currency support and universal receipt formats stay first-class.",
-      "You can scan a CAD grocery run today and a foreign restaurant bill on the next trip. The product identity is Canadian; the utility is borderless.",
+      "Add your Interac email in Account. When a friend pays you, they copy your email and the amount, send the e-Transfer from their bank, and tap I've Paid. You confirm it in Activity.",
+      "FareShare can open your banking app, but it does not move money.",
+    ],
+  },
+  {
+    id: "households",
+    title: "For shared living across Canada",
+    paragraphs: [
+      "Roommates in Toronto splitting groceries, a couple in Vancouver sharing household runs, or friends in Montreal dividing dinner. The same scan, review, assign, and settle flow works for each.",
+    ],
+  },
+  {
+    id: "privacy",
+    title: "Privacy aligned with PIPEDA",
+    paragraphs: [
+      "This website collects your waitlist email with PIPEDA principles in mind, and we do not sell waitlist contacts to advertisers. The app has its own privacy controls, including Secure Login, data export, and account deletion.",
     ],
   },
 ] as const;
@@ -113,12 +92,9 @@ export const CANADA_FICTIONAL_EXAMPLES = [
       "Four roommates · downtown Toronto",
       "One person paid the grocery run",
       "Items assigned per person",
-      "HST kept on the receipt total",
+      "Tax applied to each item",
       "Each share shown in CAD",
-      "Settle when everyone confirms",
+      "Settle with Interac, then confirm",
     ],
   },
 ] as const;
-
-export const CANADA_CDN_NOTE =
-  "Canadian CDN prioritization: we focus delivery for Canadian audiences through nearby edge capacity so pages and assets reach Ontario and other Canadian regions with less latency — while remaining available globally.";

@@ -18,7 +18,7 @@ export function buildOrganizationJsonLd(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    legalName: SITE_NAME,
+    legalName: "Derhid Inc.",
     url,
     logo: absoluteUrl("/logo.svg"),
     description: BRAND_DEFINITION,
@@ -27,7 +27,6 @@ export function buildOrganizationJsonLd(): JsonLd {
     areaServed: [
       { "@type": "Country", name: "Canada" },
       { "@type": "AdministrativeArea", name: "Ontario" },
-      { "@type": "Place", name: "Worldwide" },
     ],
   };
 }
@@ -53,18 +52,17 @@ export function buildSoftwareApplicationJsonLd(): JsonLd {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: SITE_NAME,
-    applicationCategory: "FinanceApplication",
+    applicationCategory: "LifestyleApplication",
     operatingSystem: "iOS, Android",
     description: BRAND_DEFINITION,
     url: getSiteUrl(),
     featureList: [
       "Receipt scanning",
       "Line-item extraction",
-      "Canadian tax format support (HST, GST, PST)",
+      "Review of Canadian tax lines and CAD totals",
       "Per-item share assignment",
       "Household expense sharing",
-      "Settlement tracking",
-      "Multi-currency support",
+      "Interac settlement tracking",
     ],
   };
 }
@@ -113,7 +111,7 @@ export function buildHowToJsonLd(): JsonLd {
     "@type": "HowTo",
     name: "How to split a bill with FareShare",
     description:
-      "Scan a receipt, review extracted items, assign shares to people, and settle up together.",
+      "Scan a receipt, review extracted items, save to My Items, assign shares, and settle with Interac.",
     totalTime: "PT5M",
     step: [
       {
@@ -127,21 +125,21 @@ export function buildHowToJsonLd(): JsonLd {
         "@type": "HowToStep",
         position: 2,
         name: "Review extracted items",
-        text: "Check item names, prices, and categories. Fix anything the scan got wrong before sharing.",
+        text: "Check item names, prices, tax, and totals. Fix anything the scan got wrong, then save to My Items.",
         url: absoluteUrl("/how-it-works#review"),
       },
       {
         "@type": "HowToStep",
         position: 3,
         name: "Assign shares",
-        text: "Assign each line to the right person — full items, partial shares, or household splits.",
+        text: "Assign each line to the right person, including shared lines that split evenly.",
         url: absoluteUrl("/how-it-works#assign"),
       },
       {
         "@type": "HowToStep",
         position: 4,
         name: "Settle up",
-        text: "Track what everyone owes and settle through supported in-app payment flows when available.",
+        text: "Track what everyone owes and settle with Interac e-Transfer instructions. FareShare does not move money.",
         url: absoluteUrl("/how-it-works#settle"),
       },
     ],

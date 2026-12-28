@@ -16,26 +16,27 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "FareShare’s receipt scanner captures receipts with a camera, extracts line items for review, and feeds the itemized split workflow used to assign shares and settle.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "what",
-        title: "What the scanner is for",
+        title: "Three ways to add a bill",
         paragraphs: [
-          "Typing a full grocery or restaurant receipt by hand is slow and error-prone. Scanning gets you to line items faster so the real work — fair assignment — can start sooner.",
+          "Tap the scan button to open Scan Receipt. Take a photo, upload one, or choose Manual to add an expense yourself.",
         ],
       },
       {
         id: "review",
-        title: "Review is part of the product",
+        title: "Review before you save",
         paragraphs: [
-          "Extraction can be incomplete or inaccurate. FareShare is designed so you review and correct items before sharing or paying. That human checkpoint is intentional, not a footnote.",
+          "Scans can be incomplete or wrong. Review receipt shows what was read and flags missing details, fees or discounts, and totals that don't match.",
         ],
         bullets: [
-          "Capture with camera",
-          "Extract merchants, lines, and totals where possible",
-          "Flag items that need a closer look",
-          "Edit before anyone settles",
+          "Edit the merchant and date",
+          "Tap an item to include or exclude it",
+          "Edit name, quantity, price, category, and notes",
+          "Apply or remove tax on selected items",
+          "Add a missing item",
         ],
       },
       {
@@ -55,7 +56,7 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
       {
         question: "What if the scan is wrong?",
         answer:
-          "Review and edit extracted items before sharing or paying. Scan quality can vary — correcting the receipt is part of the intended workflow.",
+          "Review and edit extracted items before saving or assigning. Scan quality can vary — correcting the receipt is part of the intended workflow.",
       },
     ],
     relatedLinks: [
@@ -84,7 +85,7 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "Itemized splits in FareShare means assigning receipt line items to people (or sharing specific lines) so settlement reflects what each person actually owes.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "why",
@@ -97,13 +98,14 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
         id: "how",
         title: "How assignment works",
         paragraphs: [
-          "After a receipt is captured and reviewed, each line can be assigned to the right person or shared intentionally. That produces clearer balances than dividing one number by headcount.",
+          "Open a receipt in Items and tap an item to pick who shares it. Long-press a receipt to assign several items at once. Shared items split evenly.",
         ],
         bullets: [
-          "Assign full items to one person",
-          "Share specific lines across people",
-          "Keep personal purchases personal",
-          "Settle from assigned totals",
+          "Assign an item to one person or several",
+          "Use Assign to all or Split evenly",
+          "See which items are still unassigned",
+          "Friends see their share in To pay",
+          "An item is locked once someone has paid for it",
         ],
       },
       {
@@ -118,7 +120,7 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
       {
         question: "Can I still split equally in FareShare?",
         answer:
-          "Equal splits can still make sense for small, even bills. FareShare’s focus is giving you itemized assignment when equal would be unfair — see our equal vs itemized guide.",
+          "Yes. You can assign a line to everyone and split it evenly, or assign the whole receipt that way. FareShare’s focus is still itemized assignment when equal would be unfair — see our equal vs itemized guide.",
       },
     ],
     relatedLinks: [
@@ -139,7 +141,7 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
     eyebrow: "Feature",
     title: "Household sharing for ongoing shared costs",
     description:
-      "FareShare is built for households — roommates, couples, and families who need shared receipt context, assignments, and settlement over time.",
+      "FareShare is built for households — roommates, couples, and families who invite the people they live with, assign shares, and settle over time.",
     keywords: [
       "household expense sharing",
       "shared household bills app",
@@ -147,8 +149,8 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
       "FareShare household",
     ],
     definition:
-      "Household sharing in FareShare means keeping shared receipts, assignments, and settlement status visible for people who live together and split costs regularly.",
-    updatedAt: "2026-07-19",
+      "Household sharing in FareShare means inviting the people you live with into a household group, then assigning receipts and tracking settlement.",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "ongoing",
@@ -159,22 +161,22 @@ export const FEATURE_PAGES: Record<string, ClusterDocument> = {
       },
       {
         id: "features",
-        title: "What household sharing aims to provide",
+        title: "What household sharing provides",
         paragraphs: [
-          "Shared visibility of receipts, clear assignment, optional cost sharing patterns for home life, and a path to settle without reconstructing last week’s store run.",
+          "Invite the people you live with, assign who owes what, and settle without reconstructing last week’s store run.",
         ],
         bullets: [
-          "Shared receipts for people under one roof",
+          "Household members and invites",
+          "Assign grocery and household receipts after you save them",
           "Itemized assignment for fairness",
-          "Reminders and activity when it is time to settle",
-          "History across many household bills",
+          "Settlement history you can revisit",
         ],
       },
       {
         id: "launch",
         title: "Launch status",
         paragraphs: [
-          "Household workflows are a primary FareShare focus. Exact plan details and household features will be communicated before release to waitlist members.",
+          "Household workflows are a primary FareShare focus. Plan details will be communicated before release to waitlist members.",
         ],
       },
     ],

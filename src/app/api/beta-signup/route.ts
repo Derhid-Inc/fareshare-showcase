@@ -111,6 +111,7 @@ export async function POST(request: Request) {
 
     return jsonSuccess({
       ok: true,
+      kind: result.kind,
       message: waitlistSignupMessage(result),
       ...(process.env.NODE_ENV !== "production" &&
       (result.kind === "created" || result.kind === "resent") &&

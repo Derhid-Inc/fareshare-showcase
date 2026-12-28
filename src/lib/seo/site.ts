@@ -6,11 +6,11 @@ export const DEFAULT_TITLE =
   "FareShare — Split Life's Costs. Effortlessly. | Made in Canada";
 
 export const DEFAULT_DESCRIPTION =
-  "Canadian-first bill splitting: scan receipts, extract items, assign shares, and settle up. Built in Ontario for households that need HST/GST/PST clarity — works worldwide with every currency.";
+  "Canadian-first bill splitting: scan receipts, review and save line items, assign shares, and settle with Interac. Built in Ontario for households that need clear CAD totals and tax-line review.";
 
 /** Short, citation-ready definition for GEO and structured data. */
 export const BRAND_DEFINITION =
-  "FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — designed for Canadian households and shared expenses worldwide.";
+  "FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people review and save them, assign shares, and track settlement — designed for Canadian households. FareShare does not move money.";
 
 export const BRAND_TAGLINE = "Split life's costs. Effortlessly.";
 

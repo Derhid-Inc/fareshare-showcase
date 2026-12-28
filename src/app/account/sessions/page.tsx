@@ -20,7 +20,7 @@ export default function AccountSessionsPage() {
 
   return (
     <AccountShell title={title}>
-      <AccountPlaceholder message="Session management requires sign-in and is not available yet." />
+      <AccountPlaceholder message="Session management lives in the FareShare mobile app. This website is for marketing and waitlist signup." />
     </AccountShell>
   );
 }

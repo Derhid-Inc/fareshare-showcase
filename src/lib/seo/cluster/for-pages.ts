@@ -11,14 +11,14 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
       "Scan shared receipts, assign each item fairly, and track what roommates owe — built for household living.",
     keywords: [
       "roommate expense app",
-      "split rent and groceries",
+      "split groceries with roommates",
       "roommate bill splitting",
       "shared household expenses",
       "FareShare roommates",
     ],
     definition:
       "FareShare is a bill-splitting app for roommates that scans receipts, extracts line items, assigns shares, and tracks settlement so household costs stay clear.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "why",
@@ -32,7 +32,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
         id: "how",
         title: "How FareShare helps roommates",
         paragraphs: [
-          "Scan a shared receipt once, review the extracted lines, then assign each item to the right roommate. Everyone sees the same receipt context instead of reconstructing it from memory.",
+          "Scan a shared receipt once, review the extracted lines, save it to My Items, then assign each item to the right roommate. Everyone sees the same receipt context instead of reconstructing it from memory.",
         ],
         bullets: [
           "Per-item assignment for groceries and household runs",
@@ -45,14 +45,14 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
         id: "flow",
         title: "A simple roommate workflow",
         paragraphs: [
-          "One roommate captures the receipt. The group reviews lines that need attention. Items get assigned. Settlement happens with a clear record — not a vague IOU.",
+          "One roommate captures the receipt. They review lines that need attention, save the bill, and assign items. Settlement happens with Interac instructions and a clear record — not a vague IOU.",
         ],
       },
       {
         id: "honest",
         title: "What to know before launch",
         paragraphs: [
-          "FareShare is in pre-launch. Join the waitlist for launch updates. Waitlist signup does not create an account or purchase a plan. Scanning accuracy can vary — you remain responsible for reviewing extracted data before sharing or paying.",
+          "FareShare is in pre-launch. Join the waitlist for launch updates. Waitlist signup does not create an account or purchase a plan. Scanning accuracy can vary — you remain responsible for reviewing extracted data before saving, assigning, or paying.",
         ],
       },
     ],
@@ -65,7 +65,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
       {
         question: "Do all roommates need the app?",
         answer:
-          "Household sharing is a core FareShare use case. Exact invite and participation details will be confirmed at launch; waitlist updates will cover how shared households work.",
+          "Yes. Each person uses a FareShare account. Add roommates by username or household invite, then assign items to them so shares and settlement stay visible.",
       },
     ],
     relatedLinks: [
@@ -95,7 +95,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "FareShare helps couples split household and shared expenses by scanning receipts, reviewing line items, assigning shares, and tracking settlement.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "why",
@@ -122,7 +122,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
         id: "honest",
         title: "Pre-launch note",
         paragraphs: [
-          "FareShare is preparing to launch. Join the waitlist for early access news. FareShare is not a bank or financial adviser; in-app payments are processed by licensed providers when available.",
+          "FareShare is preparing to launch. Join the waitlist for early access news. FareShare is not a bank or financial adviser. Settlement uses Interac e-Transfer instructions; FareShare does not move money.",
         ],
       },
     ],
@@ -153,7 +153,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "FareShare helps friends and travel groups split shared bills by scanning receipts, assigning line items, and tracking settlement for dinners, outings, and trips.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "why",
@@ -166,11 +166,11 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
         id: "how",
         title: "Scan once, settle clearly",
         paragraphs: [
-          "Capture the receipt at the table or later, review extracted items, assign lines to each person, and track settlement so nobody has to reconstruct the night from memory.",
+          "Capture the receipt at the table or later, review and save extracted items, assign lines to each person, and track Interac settlement so nobody has to reconstruct the night from memory.",
         ],
         bullets: [
           "Restaurant and outing receipts",
-          "Invite people outside your household",
+          "Add friends by username",
           "Per-person assignment for shared and individual items",
           "History for every receipt you split",
         ],
@@ -179,7 +179,7 @@ export const FOR_PAGES: Record<string, ClusterDocument> = {
         id: "trips",
         title: "Group trips",
         paragraphs: [
-          "Trips create a pile of shared meals, groceries, and activities. FareShare is designed to keep those bills organized with the same scan → review → assign → settle flow.",
+          "Trips create a pile of shared meals, groceries, and activities. FareShare is designed to keep those bills organized with the same scan → review → save → assign → settle flow. Settlement in the app is built around Interac.",
         ],
       },
     ],

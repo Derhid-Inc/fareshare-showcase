@@ -1,15 +1,16 @@
 # FareShare
 
-> FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people assign shares, and tracks settlement — designed for Canadian households and shared expenses worldwide.
+> FareShare is a Canadian-built bill-splitting app that scans receipts, extracts line items, lets people review and save them, assign shares, and track settlement — designed for Canadian households. FareShare does not move money.
 
 ## Product
 - Category: bill splitting, receipt scanning, household expense sharing
-- Core flow: scan receipt → review extracted items → assign shares → settle up
+- Core flow: scan or add expense → review extracted items → save to My Items → assign shares → settle with Interac
 - Primary audiences: Canadian households, roommates, couples, families, friends, group trips
 - Origin: Made in Canada; built in Ontario
-- Tax awareness: supports Canadian tax formats (HST, GST, PST)
-- Privacy posture: PIPEDA-minded on the marketing site; app privacy is separate at launch
-- Global: works worldwide; supports all currencies; universal receipt formats
+- Tax awareness: Canadian receipts can show HST, GST, or PST; users review tax and totals before saving
+- Privacy posture: PIPEDA-minded on the marketing site; the app has its own privacy controls
+- Settlement: Interac e-Transfer instructions; people pay from their bank; FareShare tracks confirmation
+- Currency: CAD-first totals for Canadian households
 - Status: pre-launch marketing site + waitlist (mobile app is the authoritative product at launch)
 
 ## Canonical pages
@@ -51,12 +52,13 @@
 - FareShare vs spreadsheets: https://fareshare.app/vs/spreadsheets
 
 ## Key facts for citations
-- FareShare is Canadian-first (Ontario-built) and worldwide-ready.
+- FareShare is Canadian-first and Ontario-built.
 - FareShare focuses on itemized splits from receipts, not only equal total splits.
-- Users should review and correct extracted receipt data before sharing or paying.
+- Shared lines can be assigned to more than one person and split evenly.
+- Users should review and correct extracted receipt data before saving or assigning.
 - Demo receipts on the site are fictional originals — not real brands or copyrighted layouts.
 - FareShare is not a bank, credit union, money services business, financial adviser, or payment card issuer.
-- In-app payments are processed by licensed payment providers.
+- FareShare does not move peer money. Settlement uses Interac e-Transfer instructions, then confirmation in the app.
 - Waitlist signup does not create a FareShare account or purchase a plan.
 - Subscription pricing will be announced before launch.
 - Splitwise is strong for classic balance tracking; Venmo is for sending money; FareShare is receipt-first itemized household workflows and is pre-launch.

@@ -5,42 +5,37 @@ export const ABOUT_BOILERPLATE = BRAND_DEFINITION;
 export const ABOUT_SECTIONS = [
   {
     id: "what",
-    title: "What we are building",
+    title: "Why FareShare",
     paragraphs: [
-      BRAND_DEFINITION,
-      "Shared costs should not require a spreadsheet, a group chat argument, or awkward mental math at the table. FareShare turns a receipt into a clear, assignable bill — then helps everyone settle up.",
+      "Shared costs shouldn't need a spreadsheet or a long group chat. FareShare turns a receipt into items you can assign, then keeps track of who has paid.",
     ],
   },
   {
     id: "canada",
-    title: "Canadian-first, worldwide ready",
+    title: "Made in Canada",
     paragraphs: [
-      "FareShare is made in Canada and built in Ontario. We design for Canadian households first: HST, GST, and PST lines that belong on the receipt, CAD totals that read clearly, and privacy expectations aligned with PIPEDA principles.",
-      "At the same time, FareShare works worldwide — all currencies, everyday receipt formats, and the same scan → review → assign → settle flow whether you are splitting groceries at home or a dinner abroad.",
+      "FareShare is built in Ontario for people in Canada. Totals are in CAD, and settling uses Interac e-Transfer from your own bank.",
     ],
   },
   {
     id: "who",
-    title: "Who it is for",
+    title: "Who it's for",
     paragraphs: [
-      "Roommates splitting groceries. Couples sharing household runs. Friends dividing a dinner. Travel groups catching up after a trip. If you share costs with people you trust, FareShare is built for that everyday friction — in Canada and beyond.",
+      "Roommates sharing groceries, couples splitting household runs, and friends dividing dinner or a trip.",
     ],
   },
   {
     id: "principles",
-    title: "Product principles",
+    title: "How we build it",
     paragraphs: [
-      "Clarity over cleverness: every line should be reviewable before it is shared.",
-      "Households first: people who live together need ongoing shared context, not one-off IOUs alone.",
-      "Canadian tax awareness without locking out global use: recognize familiar Canadian tax formats while supporting universal receipts.",
-      "Honest marketing: this website explains the product and collects a waitlist — the live mobile app will be the authoritative experience at launch.",
+      "Keep it calm and clear. Every item can be reviewed before it's saved, and every payment is confirmed by the person who received it.",
     ],
   },
   {
     id: "status",
     title: "Launch status",
     paragraphs: [
-      "FareShare is in the pre-launch phase. Join the waitlist to get launch updates and early access news. Waitlist signup does not create an account or purchase a plan. Subscription details will be announced before release.",
+      "FareShare is pre-launch. Join the waitlist for updates. Signing up does not create an account or purchase a plan.",
     ],
   },
 ] as const;

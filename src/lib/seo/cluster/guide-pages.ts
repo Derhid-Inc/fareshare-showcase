@@ -16,7 +16,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "To split a grocery receipt fairly, capture the receipt, review every line, assign items to the right people, then settle only what each person owes — the workflow FareShare is built around.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     howTo: {
       name: "How to split a grocery receipt fairly",
       description:
@@ -36,7 +36,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         },
         {
           name: "Settle what is owed",
-          text: "Confirm each person’s total and settle with a clear record so the next grocery run starts clean.",
+          text: "Confirm each person’s total and settle with Interac and a clear record so the next grocery run starts clean.",
         },
       ],
     },
@@ -57,7 +57,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         bullets: [
           "Shared staples → split among the household",
           "Personal items → assigned to one person",
-          "Review low-confidence or unclear lines before sharing",
+          "Review unclear lines before saving and assigning",
           "Settle with totals everyone can see",
         ],
       },
@@ -65,7 +65,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "How FareShare supports this",
         paragraphs: [
-          "FareShare is designed around scan → review → assign → settle. You capture the grocery receipt, correct extractions, assign line items, and track settlement. Always review extracted data before relying on it.",
+          "FareShare is designed around scan → review → save → assign → settle. You capture the grocery receipt, correct extractions, save to My Items, assign line items, and track Interac settlement. Always review extracted data before relying on it.",
         ],
       },
     ],
@@ -103,7 +103,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "A fair restaurant split starts with the itemized check: assign each dish and drink, decide how to handle shared plates and tip, then settle what each person owes.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     howTo: {
       name: "How to split a restaurant bill fairly",
       description:
@@ -123,7 +123,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         },
         {
           name: "Settle clearly",
-          text: "Confirm totals and settle so nobody is left chasing transfers from a messy group chat.",
+          text: "Confirm totals and settle with Interac so nobody is left chasing transfers from a messy group chat.",
         },
       ],
     },
@@ -139,7 +139,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "Using FareShare after dinner",
         paragraphs: [
-          "Scan the receipt, review extracted items, assign lines to friends, and settle. FareShare is built for this flow whether the group lives together or only shared one meal.",
+          "Scan the receipt, review and save extracted items, assign lines to friends, and settle with Interac. FareShare is built for this flow whether the group lives together or only shared one meal.",
         ],
       },
     ],
@@ -169,7 +169,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "A working roommate expense system combines house rules, receipt-based itemized splits, and a regular settle cadence so shared costs stay transparent.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "rules",
@@ -202,7 +202,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "Where FareShare fits",
         paragraphs: [
-          "FareShare focuses on scan → review → assign → settle for household receipts. It is not a bank and does not replace your house rules — it gives those rules a clear place to live.",
+          "FareShare focuses on scan → review → save → assign → settle for household receipts. It is not a bank and does not replace your house rules — it gives those rules a clear place to live.",
         ],
       },
     ],
@@ -233,7 +233,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "An equal split divides a total by headcount. An itemized split assigns receipt lines to people. Equal is faster; itemized is usually fairer when orders or grocery carts differ.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "equal",
@@ -259,7 +259,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "FareShare’s default bias",
         paragraphs: [
-          "FareShare is built around itemized receipt workflows — scan, review, assign, settle — because that matches how unfairness usually starts: with the lines on the receipt, not the final total alone.",
+          "FareShare is built around itemized receipt workflows — scan, review, save, assign, settle — because that matches how unfairness usually starts: with the lines on the receipt, not the final total alone. Shared lines can still be assigned to several people and split evenly.",
         ],
       },
     ],
@@ -297,7 +297,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "To split a delivery order fairly, start from each person’s items, then decide how to share delivery fees, service fees, and tip before settling.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     howTo: {
       name: "How to split a delivery order fairly",
       description:
@@ -364,7 +364,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "Roommates usually split recurring utilities by agreement (equal or usage-based), and use receipt-based itemized splits for variable household purchases like groceries and supplies.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "recurring",
@@ -415,7 +415,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "For group trips, capture shared receipts as you go, assign personal vs shared lines, and settle on a cadence before travel ends so balances do not haunt the group chat afterward.",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "during",
@@ -441,7 +441,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "fareshare",
         title: "FareShare on trips",
         paragraphs: [
-          "FareShare’s friends-and-trips workflow is aimed at scan → assign → settle for shared receipts. It is not a travel bank account; it is clarity for the bills you already paid.",
+          "FareShare’s friends-and-trips workflow is aimed at scan → review → save → assign → settle for shared receipts. It is not a travel bank account; it is clarity for the bills you already paid.",
         ],
       },
     ],
@@ -472,7 +472,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
     ],
     definition:
       "The least awkward way to ask to be paid back is to share a clear itemized total, a due timing, and a single payment path — not a vague “you owe me something.”",
-    updatedAt: "2026-07-19",
+    updatedAt: "2026-12-23",
     sections: [
       {
         id: "clarity",
@@ -492,7 +492,7 @@ export const GUIDE_PAGES: Record<string, ClusterDocument> = {
         id: "system",
         title: "Use a system so it is not personal",
         paragraphs: [
-          "When splits live in a shared record, reminders feel like process — not pressure. FareShare is being built so assignment and settlement status are visible instead of buried in chat scrollback.",
+          "When splits live in a shared record, follow-up feels like process — not pressure. FareShare is being built so assignment and Interac settlement status are visible instead of buried in chat scrollback.",
         ],
       },
     ],

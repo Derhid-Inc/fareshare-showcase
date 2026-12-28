@@ -106,7 +106,7 @@ function emailFooter(input: {
             ${escapeHtml(BRAND_TAGLINE)}
           </p>
           <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${COLORS.dim};">
-            FareShare works worldwide · Supports all currencies
+            Canadian-first · CAD totals · Interac settlement
           </p>
           <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${COLORS.dim};">
             <a href="${escapeHtml(siteUrl)}" style="color:${COLORS.faint};text-decoration:underline;">fareshare.app</a>
@@ -221,7 +221,7 @@ export function buildWaitlistConfirmationEmail(input: {
         Thanks for joining FareShare. Confirm this address so we can send launch updates and early access news — nothing else until you opt in.
       </p>
       <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:${COLORS.muted};">
-        Scan receipts. Extract items. Assign shares. Settle up together.
+        Scan receipts. Review and save. Assign shares. Settle with Interac.
       </p>
       ${ctaButton(confirmUrl, "Confirm my email")}
       ${plainLinkFallback(confirmUrl, "Button not working? Use this link:")}
@@ -257,7 +257,7 @@ export function buildWaitlistWelcomeEmail(input: {
     BRAND_TAGLINE,
     "",
     "Your email is confirmed. You're on the FareShare waitlist.",
-    "We'll reach out with launch updates, beta invitations, and product announcements.",
+    "We'll reach out with launch updates and product announcements.",
     "",
     "Waitlist signup does not create a FareShare account or purchase a plan.",
     "",
@@ -265,7 +265,7 @@ export function buildWaitlistWelcomeEmail(input: {
     `FareShare for Canada: ${canadaUrl}`,
     "",
     "Made in Canada · Built in Ontario · Designed for Canadian households",
-    "FareShare works worldwide · Supports all currencies",
+    "Canadian-first · CAD totals · Interac settlement",
     "",
     `Support: ${SUPPORT_EMAIL}`,
     `Unsubscribe: ${unsubscribePageUrl}`,
@@ -280,7 +280,7 @@ export function buildWaitlistWelcomeEmail(input: {
         You're on the waitlist
       </h1>
       <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:${COLORS.muted};">
-        Your email is confirmed. We'll send launch updates, beta invitations, and product announcements when they're ready.
+        Your email is confirmed. We'll send launch updates and product announcements when they're ready.
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px;">
         <tr>
@@ -299,7 +299,7 @@ export function buildWaitlistWelcomeEmail(input: {
       ${ctaButton(homeUrl, "Back to FareShare")}
       ${plainLinkFallback(homeUrl, "Or open the site:")}
       <p style="margin:24px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:${COLORS.faint};">
-        Canadian-first, worldwide ready —
+        Canadian-first, built in Ontario —
         <a href="${escapeHtml(canadaUrl)}" style="color:${COLORS.emeraldGlow};text-decoration:underline;">learn more about FareShare for Canada</a>.
       </p>
     `,
